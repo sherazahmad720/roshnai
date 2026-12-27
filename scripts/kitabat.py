@@ -26,6 +26,7 @@ from fontTools.ttLib.tables import otTables as ot
 
 VARIANTS = ("hand1", "hand2")
 WAVE = 900  # length of the hand's drift in font units; shorter reads as bumps, not as a hand
+GRAIN = 30  # distance between nudges along an edge
 FINE = 4  # work this much larger, so round shapes stay round
 
 
@@ -46,12 +47,51 @@ def _field(seed: str, amp: float, wave: float, keep: list[tuple[float, float]]):
     return push
 
 
-def _ink(glyphset, name: str, spread: float, push) -> object:
-    """Outline with ink spread and hand wobble, as a TrueType glyph."""
+def _rough(contour, step: float, amp: float, seed: str) -> list[tuple[float, float]]:
+    """Walk an outline and nudge it, the way ink creeps into the grain of paper.
+
+    Returns off-curve points only. TrueType joins those with smooth curves, so the edge
+    comes out soft and uneven, never jagged, and costs very few bytes.
+    """
+    rnd, pts, last = random.Random(seed), [], None
+    for op, seg in contour.segments:
+        if op == "moveTo":
+            last = first = seg[0]
+        elif op in ("lineTo", "qCurveTo"):
+            quads, q0 = [], last
+            offs = list(seg[:-1])
+            for i, c in enumerate(offs):
+                end = seg[-1] if i == len(offs) - 1 else tuple((a + b) / 2 for a, b in zip(c, offs[i + 1]))
+                quads.append((q0, c, end))
+                q0 = end
+            for a, c, b in quads or [(last, tuple((u + v) / 2 for u, v in zip(last, seg[-1])), seg[-1])]:
+                n = 6
+                pts += [((1 - t) ** 2 * a[0] + 2 * t * (1 - t) * c[0] + t * t * b[0],
+                         (1 - t) ** 2 * a[1] + 2 * t * (1 - t) * c[1] + t * t * b[1]) for t in (k / n for k in range(n))]
+            last = seg[-1]
+    if last != first:
+        pts.append(last)
+    pts.append(first)
+    length = [0.0]
+    for a, b in zip(pts, pts[1:]):
+        length.append(length[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
+    n, out, i = max(8, round(length[-1] / step)), [], 0
+    for k in range(n):
+        d = length[-1] * k / n
+        while length[i + 1] < d:
+            i += 1
+        t = (d - length[i]) / ((length[i + 1] - length[i]) or 1)
+        x, y = (pts[i][j] + (pts[i + 1][j] - pts[i][j]) * t for j in (0, 1))
+        out.append((x + rnd.gauss(0, amp), y + rnd.gauss(0, amp)))
+    return out
+
+
+def _ink(glyphset, name: str, spread: float, push, squeeze: float = 1.0, grain: float = 0.0, seed: str = "") -> object:
+    """Outline with ink spread, hand wobble and paper grain, as a TrueType glyph."""
     path = pathops.Path()
     rec = DecomposingRecordingPen(glyphset)
     glyphset[name].draw(rec)
-    rec.replay(TransformPen(path.getPen(glyphSet=None), (FINE, 0, 0, FINE, 0, 0)))
+    rec.replay(TransformPen(path.getPen(glyphSet=None), (FINE * squeeze, 0, 0, FINE, 0, 0)))
     path.simplify(fix_winding=True, keep_starting_points=False)
     edge = pathops.Path(path)
     edge.stroke(spread * 2 * FINE, pathops.LineCap.ROUND_CAP, pathops.LineJoin.ROUND_JOIN, 4)
@@ -62,6 +102,11 @@ def _ink(glyphset, name: str, spread: float, push) -> object:
     r = lambda p: tuple(round(v) for v in push(p[0] / FINE, p[1] / FINE))
     for contour in path.contours:
         if abs(contour.area) < 120 * FINE**2:  # specks left over from merging
+            continue
+        if grain:
+            dots = _rough(contour, GRAIN * FINE, grain * FINE, seed + name)
+            out.qCurveTo(*[r(p) for p in dots], None)
+            out.closePath()
             continue
         for op, pts in contour.segments:
             getattr(out, op)(*[r(p) for p in pts])
@@ -202,7 +247,34 @@ def _calt(font: TTFont, alts: dict[str, list[str]]) -> None:
                 ls.FeatureCount = len(ls.FeatureIndex)
 
 
-def make(font: TTFont, spread: float, wobble: float) -> TTFont:
+def _squeeze(font: TTFont, k: float, keep: set[str]) -> None:
+    """Narrow every advance and anchor, the way a katib fits the column. Latin keeps its width."""
+    for n, (w, b) in font["hmtx"].metrics.items():
+        if n not in keep:
+            font["hmtx"][n] = (round(w * k), b)
+    seen = set()
+
+    def walk(o):
+        if id(o) in seen or o is None or isinstance(o, (int, str, float)):
+            return
+        seen.add(id(o))
+        if isinstance(o, (list, tuple)):
+            for x in o:
+                walk(x)
+            return
+        for f in ("XCoordinate", "XPlacement", "XAdvance"):
+            if hasattr(o, f) and isinstance(getattr(o, f), int):
+                setattr(o, f, round(getattr(o, f) * k))
+        for x in getattr(o, "__dict__", {}).values():
+            walk(x)
+
+    font["GPOS"].table.ensureDecompiled(recurse=True)
+    for lk in font["GPOS"].table.LookupList.Lookup:
+        for st in lk.SubTable:
+            walk(getattr(st, "ExtSubTable", st))
+
+
+def make(font: TTFont, spread: float, wobble: float, squeeze: float = 1.0, grain: float = 0.0) -> TTFont:
     """Turn a static App font into Kitabat, in place."""
     glyphset, glyf, hmtx = font.getGlyphSet(), font["glyf"], font["hmtx"]
     kinds = font["GDEF"].table.GlyphClassDef.classDefs
@@ -210,13 +282,17 @@ def make(font: TTFont, spread: float, wobble: float) -> TTFont:
     latin = {n for n in names if n.startswith("inter.")} | {font.getBestCmap().get(c) for c in range(0x21, 0x7F)}
     solid = [n for n in names if glyf[n].numberOfContours != 0]
     letters = [n for n in solid if kinds.get(n) != 3 and n not in latin and n != ".notdef"]
+    if squeeze != 1:
+        joins = {n: [(x * squeeze, y) for x, y in v] for n, v in joins.items()}
+        _squeeze(font, squeeze, latin)
     drawn = {n: _ink(glyphset, n, spread * (.6 if n in latin else 1),
-                     _field(n, wobble * (.35 if n in latin else .6 if kinds.get(n) == 3 else 1), WAVE, joins.get(n, [])))
+                     _field(n, wobble * (.35 if n in latin else .6 if kinds.get(n) == 3 else 1), WAVE, joins.get(n, [])),
+                     1 if n in latin else squeeze, grain * (.6 if n in latin else 1), "0")
              for n in solid}
     alts = {n: [f"{n}.{v}" for v in VARIANTS] for n in letters}
     for n in letters:
         for a in alts[n]:
-            drawn[a] = _ink(glyphset, n, spread, _field(a, wobble * 1.25, WAVE, joins.get(n, [])))
+            drawn[a] = _ink(glyphset, n, spread, _field(a, wobble * 1.25, WAVE, joins.get(n, [])), squeeze, grain, a)
     font.setGlyphOrder(names + [a for v in alts.values() for a in v])
     for n, g in drawn.items():
         glyf[n] = g

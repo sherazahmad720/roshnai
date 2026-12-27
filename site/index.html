@@ -13,40 +13,45 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2314204a'/><path d='M16 5l8 9-8 13-8-13z' fill='%23f2a71b'/></svg>">
 <link rel="preload" href="fonts/Roshnai.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/roshnai.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400..700&family=Gulzar&family=Alexandria:wght@400..700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<header class="wrap top">
-  <a class="brand" href="./" lang="ur">روشنائی</a>
-  <nav aria-label="Main"><a href="#fit">Fit check</a><a href="compare.html">Compare</a><a href="print.html">Print</a><a href="#use">Use it</a><a href="https://github.com/sherazahmad720/roshnai">GitHub</a></nav>
-</header>
+<body class="home">
 <main>
-<section class="wrap hero">
-  <h1 class="lead">Roshnai is a free Urdu font family for apps, the web and print. Type anything.</h1>
-  <textarea id="type" lang="ur" rows="1" spellcheck="false" aria-label="Type Urdu here to try the font">قلم سے سکرین تک</textarea>
-  <div class="tools">
-    <div class="seg" role="group" aria-label="Style">
-      <button data-f="Roshnai" aria-pressed="true">Roshnai</button><button data-f="Roshnai Kitabat" aria-pressed="false">Kitabat</button><button data-f="Roshnai Jadeed" aria-pressed="false">Jadeed</button>
-    </div>
-    <label>Weight <input id="w" type="range" min="400" max="700" value="400"><output id="wo">400</output></label>
-    <label>Size <input id="s" type="range" min="14" max="170" value="112"><output id="so">112px</output></label>
+<h1 class="sr">Roshnai: free, open-source Urdu fonts</h1>
+<div class="band b1">
+  <header class="wrap top"><a class="brand" href="./" lang="ur">روشنائی</a>
+    <nav aria-label="Main"><a href="#apps">In apps</a><a href="#beside">Compare</a><a href="#fit">Fit check</a><a href="print.html">Print</a><a href="https://github.com/sherazahmad720/roshnai">GitHub</a><a class="get" href="https://github.com/sherazahmad720/roshnai/releases/latest/download/Roshnai.zip">Download</a></nav></header>
+  <div class="wrap say"><p>Three free Urdu fonts. Type in any of them and all three follow.</p></div>
+  <div class="wrap stage"><textarea lang="ur" rows="1" spellcheck="false" aria-label="Type Urdu, shown in Roshnai" data-min="400" data-max="700">دل سے نکلی بات</textarea>
+    <div class="tag"><h2>Roshnai</h2><p>Real Nastaliq for apps and everyday reading</p><label>Weight <input type="range" min="400" max="700" value="400"></label></div></div>
+</div>
+<div class="band b2"><div class="wrap stage"><textarea lang="ur" rows="1" spellcheck="false" aria-label="Type Urdu, shown in Roshnai Kitabat">دل سے نکلی بات</textarea>
+    <div class="tag"><h2>Kitabat</h2><p>Narrow, inky and rough, like a newspaper printed from stone</p><label>Weight <input type="range" min="400" max="700" step="300" value="700"></label></div></div></div>
+<div class="band b3"><div class="wrap stage"><textarea lang="ur" rows="1" spellcheck="false" aria-label="Type Urdu, shown in Roshnai Jadeed">دل سے نکلی بات</textarea>
+    <div class="tag"><h2>Jadeed</h2><p>Soft corners and diamond nuqtas, for headings and brands</p><label>Weight <input type="range" min="100" max="900" value="700"></label></div></div></div>
+
+<section class="wrap" id="apps">
+  <h2>In real apps</h2>
+  <p>Native test apps, captured in the iOS Simulator and an Android 16 emulator. None of 24 common button labels was cut off in any style on either one.</p>
+  <div class="phones">
+    <figure><img src="img/ios-bank.webp" width="600" height="1200" alt="A banking app in Roshnai on iOS"><figcaption>Roshnai, iOS</figcaption></figure>
+    <figure><img src="img/android-news.webp" width="600" height="1200" alt="A newspaper app in Roshnai Kitabat on Android"><figcaption>Kitabat, Android</figcaption></figure>
+    <figure><img src="img/ios-dashboard.webp" width="600" height="1200" alt="A sales dashboard in Roshnai Jadeed on iOS"><figcaption>Jadeed, iOS</figcaption></figure>
+    <figure><img src="img/android-bank.webp" width="600" height="1200" alt="The same banking app in Roshnai on Android"><figcaption>Roshnai, Android</figcaption></figure>
   </div>
-  <div class="row"><a class="btn" href="https://github.com/sherazahmad720/roshnai/releases/latest/download/Roshnai.zip">Download all fonts</a><a class="btn quiet" href="compare.html">See it beside other fonts</a></div>
 </section>
 
-<section class="wrap" id="styles">
-  <h2>One family, three voices</h2>
-  <p>Roshnai (روشنائی) means ink, and comes from roshni, light.</p>
-  <div class="styles">
-    <article><div class="scene phone" lang="ur"><div class="bal"><div>موجودہ بیلنس</div><b>Rs. 12,450</b></div><div class="b">رقم بھیجیں</div><div class="li"><span>بجلی کا بل</span><span>Rs. 3,200</span></div><div class="li"><span>موبائل لوڈ</span><span>Rs. 500</span></div><div class="li"><span>آج کی بچت</span><span>۱٬۲۰۰ روپے</span></div><div class="tabs"><span>گھر</span><span>تلاش</span><span>بچت</span><span>ترتیبات</span></div></div>
-      <h3>Roshnai</h3><p class="d">Real Nastaliq, sized and centred for screens. Inter handles English and numbers. Regular to Bold.</p></article>
-    <article><div class="scene news" lang="ur"><div class="m">روزنامہ قلم</div><div class="h">شہر میں کتابوں کا میلہ</div><p>شہر کے بڑے باغ میں کتابوں کا سالانہ میلہ شروع ہو گیا ہے۔ صبح سے ہی لوگ اپنے بچوں کے ساتھ آنا شروع ہو گئے تھے۔ ایک بزرگ کاتب نے بتایا کہ وہ چالیس سال تک اخبار لکھتے رہے ہیں۔ قلم کی خوشبو اور سیاہی کا رنگ آج بھی ان کے ہاتھوں میں ہے۔</p></div>
-      <h3>Roshnai Kitabat</h3><p class="d">The feel of newspapers written by hand. Every letter has three drawings that take turns as you type. Regular and Bold.</p></article>
-    <article><div class="scene poster" lang="ur"><div class="x">نیا<br>لہجہ<br>نئی بات</div><div class="y">اردو، آج کے انداز میں</div></div>
-      <h3>Roshnai Jadeed</h3><p class="d">Geometric and compact, for headings, brands and dashboards. Thin to Black.</p></article>
+<section class="beside" id="beside"><div class="wrap">
+  <h2>Beside their closest relatives</h2>
+  <p>The nearest well-known font to each style, with the same words and letters matched in size.</p>
+  <div class="pairs" lang="ur">
+    <div class="pair"><div><b>Roshnai</b><span class="w" data-f="Roshnai">موجودہ بیلنس Rs. 12,450</span></div><div><b>Noto Nastaliq Urdu</b><span class="w" data-f="Noto Nastaliq Urdu">موجودہ بیلنس Rs. 12,450</span></div><p>Roshnai grows out of Noto. English and numbers are a clean sans at the same height as the Urdu, and thin strokes are sturdier.</p></div>
+    <div class="pair"><div><b>Roshnai Kitabat</b><span class="w" data-f="Roshnai Kitabat">شہر میں کتابوں کا میلہ</span></div><div><b>Gulzar</b><span class="w" data-f="Gulzar">شہر میں کتابوں کا میلہ</span></div><p>Both are Nastaliq. Kitabat is narrow, heavy with ink and rough at the edges, and each letter has three drawings that take turns.</p></div>
+    <div class="pair"><div><b>Roshnai Jadeed</b><span class="w" data-f="Roshnai Jadeed">نئی بات، نیا انداز ۷۶</span></div><div><b>Alexandria</b><span class="w" data-f="Alexandria">نئی بات، نیا انداز ۷۶</span></div><p>Jadeed grows out of Alexandria: rounded corners, diamond nuqtas, a hanging hook on ہ, and Urdu ۴ ۶ ۷ in every app without a language setting.</p></div>
   </div>
-</section>
+  <a class="btn" href="compare.html">Compare full pages</a>
+</div></section>
 
 <section class="fit" id="fit"><div class="wrap">
   <h2>Will your label fit?</h2>
@@ -63,7 +68,7 @@
   <h2>Use it</h2>
   <p>Free for any project, personal or commercial, under the SIL Open Font License. You can bundle it in apps and modify it; you cannot sell the font files on their own.</p>
   <div class="use">
-    <div><h3>Web</h3><pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sherazahmad720/roshnai@v0.3.0/fonts/web/roshnai.css"&gt;
+    <div><h3>Web</h3><pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sherazahmad720/roshnai@v0.4.0/fonts/web/roshnai.css"&gt;
 
 [lang="ur"] { font-family: "Roshnai"; }</code></pre></div>
     <div><h3>Flutter</h3><pre><code>fonts:
@@ -90,30 +95,28 @@
 </div></footer>
 <script src="measure.js"></script>
 <script>
-const $ = id => document.getElementById(id), type = $("type");
-let face = "Roshnai";
-function show() {
-  type.style.font = `${$("w").value} ${$("s").value}px "${face}"`;
-  type.style.lineHeight = "normal";
-  type.style.height = "auto"; type.style.height = type.scrollHeight + "px";
-  $("wo").value = $("w").value; $("so").value = $("s").value + "px";
+const $ = id => document.getElementById(id);
+const faces = ["Roshnai", "Roshnai Kitabat", "Roshnai Jadeed"], areas = [...document.querySelectorAll(".stage textarea")], bars = [...document.querySelectorAll(".stage input[type=range]")];
+function draw() {
+  const wide = areas[0].clientWidth, text = areas[0].value.trim() || " ";
+  areas.forEach((a, i) => {
+    ctx.font = `${bars[i].value} 100px "${faces[i]}"`;
+    const longest = Math.max(...text.split("\n").map(l => ctx.measureText(l).width), 1);
+    const size = Math.max(30, Math.min(innerWidth < 800 ? 90 : 190, wide * 96 / longest));   // as large as the line allows
+    a.style.font = `${bars[i].value} ${size}px "${faces[i]}"`; a.style.lineHeight = "normal";
+    a.style.height = "0"; a.style.height = a.scrollHeight + "px";
+  });
 }
-const range = { "Roshnai": [400, 700, 1], "Roshnai Kitabat": [400, 700, 300], "Roshnai Jadeed": [100, 900, 1] };
-document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
-  document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b));
-  face = b.dataset.f;
-  const [a, z, step] = range[face], v = +$("w").value;
-  Object.assign($("w"), { min: a, max: z, step }); $("w").value = Math.min(z, Math.max(a, v));
-  show(); document.fonts.load(`${$("w").value} 40px "${face}"`, "ہ").then(show);
-}));
-["w", "s"].forEach(i => $(i).addEventListener("input", show));
-type.addEventListener("input", show); addEventListener("resize", show);
-if (innerWidth < 700) $("s").value = 52;
-show(); document.fonts.ready.then(show);
-
+areas.forEach(a => a.addEventListener("input", () => { areas.forEach(b => { if (b !== a) b.value = a.value; }); draw(); }));
+bars.forEach(b => b.addEventListener("input", draw)); addEventListener("resize", draw);
+Promise.all([ready("Roshnai"), ready("Roshnai Kitabat", 700), ready("Roshnai Jadeed", 700)]).then(draw);
+Promise.all([...faces, "Noto Nastaliq Urdu", "Gulzar", "Alexandria"].map(f => ready(f))).then(() => {
+  const base = letterSize("Roshnai");
+  document.querySelectorAll(".pair .w").forEach(e => { e.style.fontFamily = `"${e.dataset.f}"`; e.style.setProperty("--k", (base / letterSize(e.dataset.f)).toFixed(3)); });
+});
 function check() {
   const [box, size] = $("kind").value.split(",").map(Number), w = +$("fw").value, text = $("label").value.trim() || "رقم بھیجیں";
-  $("duo").replaceChildren(...["Roshnai", "Noto Nastaliq Urdu"].map(f => {
+  $("duo").replaceChildren(...["Roshnai", "Roshnai Kitabat", "Roshnai Jadeed", "Noto Nastaliq Urdu"].map(f => {
     const r = place(f, text, size, box, w), el = document.createElement("div");
     el.className = "probe";
     const h = document.createElement("h3"), b = document.createElement("div"), p = document.createElement("p");
@@ -126,7 +129,7 @@ function check() {
   }));
 }
 ["label", "kind", "fw"].forEach(i => $(i).addEventListener("input", check));
-Promise.all(["Roshnai", "Noto Nastaliq Urdu"].flatMap(f => [ready(f), ready(f, 700)])).then(check);
+Promise.all(["Roshnai", "Roshnai Kitabat", "Roshnai Jadeed", "Noto Nastaliq Urdu"].flatMap(f => [ready(f), ready(f, 700)])).then(check);
 fetch("checks.json").then(r => r.json()).then(c => { if (!c.failed) $("status").textContent = `This build passed ${c.checks.toLocaleString("en")} automatic shaping checks on ${c.strings} real Urdu interface strings.`; }).catch(() => {});
 </script>
 </body></html>

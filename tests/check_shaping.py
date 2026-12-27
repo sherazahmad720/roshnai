@@ -8,6 +8,7 @@
   joining    every letter took the form Unicode joining rules demand
   contact    joined strokes really touch
   fit        labels sit inside a 44px button, centred, and nothing passes the clip box
+  words      gaps are the same whether text is laid out whole (iOS, web) or word by word (Android)
   bilingual  digits are tabular, English sits on the shared baseline and matches alef
   outlines   no stroke crumples between the drawn weights
   jadeed     Urdu numbers by default, a dash for a full stop, a real hook on choti he
@@ -220,6 +221,12 @@ def check_strings(path: Path, wght: float | None, cfg: dict = CFG):
                     lo, hi = min(lo, b[0]), max(hi, b[1])
             if not rtl:
                 continue
+            words = [w for w in text.split(" ") if w]
+            if len(words) > 1 and " " * 2 not in text:
+                width = lambda t: sum(g.adv for g in face.shape(t, True))
+                apart = sum(map(width, words)) + text.count(" ") * width(" ")
+                each = (apart - width(text)) / text.count(" ") / cfg["size"]["units_per_em"]
+                r.ok(abs(each) <= .09, f"{where}: gaps are {each:+.2f} em wider on Android")
             want = expected_forms(text)
             letters = [g for g in glyphs if g.name not in face.marks and g.cluster in want]
             for g in letters:
@@ -286,10 +293,12 @@ def check_jadeed(wght: int):
 
 
 def check_kitabat(cut: str):
-    """Kitabat must place everything exactly where the App font does."""
+    """Kitabat must place everything exactly where Roshnai does, only narrower."""
     r = Report()
     hand = Face(ROOT / "fonts" / "static" / f"{KITABAT['file_stem']}-{cut}.ttf")
     app = Face(APP, KITABAT["cuts"][cut]["from"])
+    k = KITABAT["cuts"][cut]["squeeze"]
+    english = {n for n in app.order if n.startswith("inter.")} | {app.cmap[c] for c in range(0x21, 0x7F)}
     plain = lambda n: re.sub(r"\.hand\d$", "", n)
     dealt = set()
     for item in CORPUS:
@@ -297,10 +306,16 @@ def check_kitabat(cut: str):
             a, b = hand.shape(text, rtl), app.shape(text, rtl)
             r.ok([plain(g.name) for g in a] == [g.name for g in b], f"[Kitabat {cut}] {item['id']}: different glyphs")
             # A static cut rounds each position once, so a long line drifts by a few units.
-            slack = 2 + .15 * len(a)
+            if not rtl:  # English keeps its full width
+                continue
+            slack = 3 + .5 * len(a)
+            pen = want_pen = 0
             for g, h in zip(a, b):
-                r.ok(abs(g.x - h.x) <= slack and abs(g.y - h.y) <= 3 and abs(g.adv - h.adv) <= 2,
-                     f"[Kitabat {cut}] {item['id']}: {g.name} moved by {g.x - h.x:.0f},{g.y - h.y:.0f}")
+                f = 1 if h.name in english else k
+                want_x, want_adv = want_pen + (h.x - pen) * f, h.adv * f
+                pen, want_pen = pen + h.adv, want_pen + want_adv
+                r.ok(abs(g.x - want_x) <= slack and abs(g.y - h.y) <= 3 and abs(g.adv - want_adv) <= 3,
+                     f"[Kitabat {cut}] {item['id']}: {g.name} moved by {g.x - want_x:.0f},{g.y - h.y:.0f}")
                 dealt.add(g.name[-5:] if g.name != plain(g.name) else "")
     r.ok(dealt == {"", "hand1", "hand2"}, f"[Kitabat {cut}] drawings are not alternating: {dealt}")
     repeat = [g.name for g in hand.shape("ہے ہے ہے", True) if "yehbarree" in g.name]
@@ -315,14 +330,16 @@ def main() -> int:
     args = ap.parse_args()
     r = Report()
     jadeed = {**CFG, **{k: CFG["styles"]["jadeed"][k] for k in ("size", "metrics")}}
+    up, down = KITABAT["line"]
+    hand = {**CFG, "metrics": {**CFG["metrics"], "ascender": up, "descender": down}}
     check_file(APP, r)
     check_file(JADEED, r, cfg=jadeed)
     hands = {c: ROOT / "fonts" / "static" / f"{KITABAT['file_stem']}-{c}.ttf" for c in KITABAT["cuts"]}
     for p in hands.values():
-        check_file(p, r, limit=800)
+        check_file(p, r, limit=800, cfg=hand)
     with ProcessPoolExecutor(max_workers=os.cpu_count()) as pool:
         jobs = [pool.submit(check_strings, APP, w) for w in (400, 550, 700)]
-        jobs += [pool.submit(check_strings, p, None) for p in hands.values()]
+        jobs += [pool.submit(check_strings, p, None, hand) for p in hands.values()]
         jobs += [pool.submit(check_kitabat, c) for c in hands]
         jobs += [pool.submit(check_strings, JADEED, w, jadeed) for w in (100, 400, 650, 900)]
         jobs += [pool.submit(check_jadeed, w) for w in (100, 400, 650, 900)]

@@ -8,6 +8,7 @@ kerning all interpolate along the weight axis like everything else.
 
 from __future__ import annotations
 
+import re
 from collections import defaultdict
 from pathlib import Path
 
@@ -23,6 +24,7 @@ from fontTools.varLib import instancer
 from ufo2ft import compileVariableTTF
 from ufoLib2 import Font
 
+from soften import DOTS, ZEROS, diamonds, soften
 from stroke import LINE, K, Pen, draw, stroke
 
 INTER = Path(__file__).resolve().parents[1] / "sources" / "vendor" / "inter" / "InterVariable.ttf"
@@ -127,6 +129,17 @@ def _tabular_urdu_digits(ufos: list[Font], fixed: int | None = None) -> None:
             g.width = width
 
 
+def _even_word_gaps(ufo: Font) -> None:
+    """Noto widens kaf and gaf when they start a piece of text, to protect the long stroke.
+
+    Android lays text out one word at a time, so there every such word gets the extra
+    space and lines look full of holes. Drop it.
+    """
+    text = ufo.features.text
+    start, end = text.index("lookup KafMarginKerning {"), text.index("} KafMarginKerning;")
+    ufo.features.text = text[:start] + re.sub(r"' \d+;", "' 0;", text[start:end]) + text[end:]
+
+
 def _info(ufo: Font, cfg: dict, style: dict) -> None:
     n, m, i = cfg["names"], cfg["metrics"], ufo.info
     major, minor = n["version"].split(".")
@@ -213,6 +226,7 @@ def compile_app(designspace: Path, cfg: dict, style: dict) -> TTFont:
     _add_inter(ufos, [lo - (hi - lo) * s / (1 - s), hi], cfg)
     _tabular_urdu_digits(ufos, 590)
     for src, ufo in zip(ds.sources, ufos):
+        _even_word_gaps(ufo)
         _info(ufo, cfg, style)
         src.font = ufo
     ds.instances = [InstanceDescriptor(name="Regular", styleName="Regular", location={"Weight": ds.sources[0].location["Weight"]})]
@@ -293,6 +307,9 @@ def compile_jadeed(designspace: Path, cfg: dict, style: dict) -> TTFont:
         _untwist_gaf(ufo), _urdu_numbers(ufo), _urdu_full_stop(ufo), _choti_he_hook(ufo), _info(ufo, cfg, style)
         src.font = ufo
     _tabular_urdu_digits(ufos)
+    diamonds(ufos)
+    urdu = {n for n, u in ((g.name, g.unicodes) for g in ufos[0]) if "-ar" in n or "farsi" in n or "persian" in n or n.startswith("inter.")}
+    soften(ufos, sorted(n for n in urdu if n not in DOTS | ZEROS and len(ufos[0][n])), style["corner"], reference=1)
     ds.instances = []
     vf = compileVariableTTF(ds, useProductionNames=False, flattenComponents=True, optimizeGvar=True)
     variations = getattr(vf["GSUB"].table, "FeatureVariations", None)

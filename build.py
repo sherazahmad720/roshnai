@@ -68,7 +68,8 @@ def cut_kitabat(app: Path, name: str) -> tuple[str, TTFont]:
     style = CFG["styles"]["kitabat"]
     cut = style["cuts"][name]
     font = instancer.instantiateVariableFont(TTFont(app), {"wght": cut["from"]})
-    kitabat.make(font, cut["spread"], cut["wobble"])
+    kitabat.make(font, cut["spread"], cut["wobble"], cut["squeeze"], cut["grain"])
+    font["hhea"].ascent, font["hhea"].descent = font["OS/2"].sTypoAscender, font["OS/2"].sTypoDescender = style["line"]
     rename(font, style, name, bold=name == "Bold")
     return name, font
 

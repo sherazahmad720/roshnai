@@ -9,4 +9,5 @@ ${[["بجلی کا بل", "Rs. 3,200"], ["JazzCash سے ٹرانسفر", "Rs. 50
 <p style="font-size:16px;margin-top:10px">آپ کا OTP کوڈ 4829 ہے۔ یہ کوڈ کسی کو نہ بتائیں۔</p>`;
 // Mirza Ghalib (1797-1869), public domain
 const VERSE = `<div class="verse">ہزاروں خواہشیں ایسی کہ ہر خواہش پہ دم نکلے<br>بہت نکلے مرے ارمان لیکن پھر بھی کم نکلے</div><div class="verse">دلِ ناداں تجھے ہوا کیا ہے<br>آخر اس درد کی دوا کیا ہے</div>`;
-const PAGES = { article: ARTICLE, app: APP, verse: VERSE };
+const NEWS = `<h4 style="text-align:center;font-size:40px">شہر میں کتابوں کا میلہ</h4><div style="columns:2;column-gap:24px;column-rule:1px solid #8886;text-align:justify"><p>شہر کے بڑے باغ میں کتابوں کا سالانہ میلہ شروع ہو گیا ہے۔ صبح سے ہی لوگ اپنے بچوں کے ساتھ آنا شروع ہو گئے تھے اور دوپہر تک باغ میں تل دھرنے کی جگہ نہ رہی۔</p><p>ایک بزرگ کاتب نے بتایا کہ وہ چالیس سال تک اخبار لکھتے رہے ہیں۔ انہوں نے کہا کہ قلم کی خوشبو اور سیاہی کا رنگ آج بھی ان کے ہاتھوں میں ہے۔ میلے میں پرانی اور نئی کتابیں کم قیمت پر مل رہی ہیں۔</p></div>`;
+const PAGES = { news: NEWS, article: ARTICLE, app: APP, verse: VERSE };

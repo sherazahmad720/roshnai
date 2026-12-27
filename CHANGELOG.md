@@ -1,3 +1,13 @@
+# 0.4.0
+
+The three fonts now look like three fonts, and they have been run in native apps.
+
+- **Kitabat** is redrawn as old newspaper print: a fifth narrower, much heavier, rough at the edges. Lines
+  are closer (1.80). Text set in 0.3.0 will reflow.
+- **Jadeed** has rounded corners and diamond nuqtas.
+- **Roshnai and Kitabat on Android:** words that start with kaf or gaf no longer get a double gap.
+- New website: type once and see all three; full-page comparisons for every font; app screenshots.
+
 # 0.3.0
 
 First public release.

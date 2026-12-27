@@ -4,25 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Roshnai beside other Urdu fonts</title>
-<meta name="description" content="The same real Urdu pages set in Roshnai, Noto Nastaliq Urdu, Gulzar and Vazirmatn, measured live in your browser.">
+<meta name="description" content="The same real Urdu pages set in all three Roshnai fonts and in Noto Nastaliq Urdu, Gulzar, Alexandria, Cairo and Vazirmatn, measured live in your browser.">
 <link rel="stylesheet" href="fonts/roshnai.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400..700&family=Gulzar&family=Vazirmatn:wght@400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400..700&family=Gulzar&family=Vazirmatn:wght@400..700&family=Alexandria:wght@400..700&family=Cairo:wght@400..700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="wrap top"><a class="brand" href="./" lang="ur">روشنائی</a>
-  <nav aria-label="Main"><a href="./#fit">Fit check</a><a href="compare.html" aria-current="page">Compare</a><a href="print.html">Print</a><a href="./#use">Use it</a><a href="https://github.com/sherazahmad720/roshnai">GitHub</a></nav></header>
+  <nav aria-label="Main"><a href="./#apps">In apps</a><a href="./#fit">Fit check</a><a href="compare.html" aria-current="page">Compare</a><a href="print.html">Print</a><a href="./#use">Use it</a><a href="https://github.com/sherazahmad720/roshnai">GitHub</a></nav></header>
 <main class="wrap">
 <section style="padding-top:26px">
-  <h1 style="font-size:36px;line-height:1.25;font-weight:600">The same page, set again in Roshnai</h1>
-  <p style="color:var(--soft);max-width:62ch;margin-top:8px">Real Urdu text in identical boxes. Only the font changes.</p>
+  <h1 style="font-size:36px;line-height:1.25;font-weight:600">The same page in every font</h1>
+  <p style="color:var(--soft);max-width:62ch;margin-top:8px">Pick one of the three Roshnai fonts and a rival. Real Urdu text, identical boxes; only the font changes.</p>
+  <div class="tools" style="padding-bottom:0"><div class="seg" id="ours" role="group" aria-label="Roshnai font"><button data-f="Roshnai" aria-pressed="true">Roshnai</button><button data-f="Roshnai Kitabat" aria-pressed="false">Kitabat</button><button data-f="Roshnai Jadeed" aria-pressed="false">Jadeed</button></div></div>
   <div class="tools">
-    <div class="seg" role="group" aria-label="Page"><button data-p="article" aria-pressed="true">Article</button><button data-p="app" aria-pressed="false">App screen</button><button data-p="verse" aria-pressed="false">Poetry</button></div>
+    <div class="seg" id="pages" role="group" aria-label="Page"><button data-p="article" aria-pressed="true">Article</button><button data-p="news" aria-pressed="false">Newspaper</button><button data-p="app" aria-pressed="false">App screen</button><button data-p="verse" aria-pressed="false">Poetry</button></div>
     <label><input type="checkbox" id="match"> Make letters the same size</label>
   </div>
   <div class="duo" style="margin-top:0">
-    <div class="pane"><header><strong>Roshnai</strong><span id="h1"></span></header><div class="sheet" lang="ur" id="a"></div></div>
-    <div class="pane"><header><select id="other" aria-label="Compare with"><option>Noto Nastaliq Urdu</option><option>Gulzar</option><option>Vazirmatn</option></select><span id="h2"></span></header><div class="sheet" lang="ur" id="b"></div></div>
+    <div class="pane"><header><strong id="name">Roshnai</strong><span id="h1"></span></header><div class="sheet" lang="ur" id="a"></div></div>
+    <div class="pane"><header><select id="other" aria-label="Compare with"></select><span id="h2"></span></header><div class="sheet" lang="ur" id="b"></div></div>
   </div>
 </section>
 <section style="padding-top:0">
@@ -33,12 +34,7 @@
 </section>
 <section style="padding-top:0">
   <h2>What to look for</h2>
-  <ul style="max-width:66ch;padding-left:20px;margin:12px 0 0">
-    <li><strong>Mixed lines.</strong> English words and numbers sit at the same size as the Urdu, with one weight. Look at OTP and Rs. on the app screen.</li>
-    <li><strong>Small text.</strong> Roshnai's Regular is slightly sturdier than Noto's, so thin strokes and dots hold up.</li>
-    <li><strong>Page length.</strong> At the same font size the article is about a quarter shorter than in Noto. With letters matched in size, the two come out nearly equal, and Gulzar is much longer.</li>
-    <li><strong>Amounts.</strong> Urdu digits share one width, so columns of numbers line up.</li>
-  </ul>
+  <ul id="look" style="max-width:66ch;padding-left:20px;margin:12px 0 0"></ul>
 </section>
 <section style="padding-top:0">
   <h2>When another font is the better choice</h2>
@@ -50,35 +46,43 @@
 <script src="measure.js"></script><script src="article.js"></script>
 <script>
 const $ = id => document.getElementById(id);
-let page = "article";
+let page = "article", ours = "Roshnai", loaded = {};
+const press = (group, on) => document.querySelectorAll(`#${group} button`).forEach(x => x.setAttribute("aria-pressed", x === on));
 function draw() {
-  const other = $("other").value, k = $("match").checked ? letterSize("Roshnai") / letterSize(other) : 1;
-  const css = (el, f, z) => { el.style.fontFamily = `"${f}"`; el.style.fontSize = "18px"; el.style.zoom = 1; el.innerHTML = PAGES[page];
-    if (z !== 1) for (const n of [el, ...el.querySelectorAll("*")]) n.dataset.z = parseFloat(getComputedStyle(n).fontSize);
-    if (z !== 1) for (const n of [el, ...el.querySelectorAll("*")]) n.style.fontSize = n.dataset.z * z + "px"; };
-  css($("a"), "Roshnai", 1); css($("b"), other, k);
-  const h = [$("a"), $("b")].map(e => { const r = document.createRange(); r.selectNodeContents(e); return Math.round(r.getBoundingClientRect().height); });
-  $("h1").textContent = `${h[0]}px tall`; $("h2").textContent = `${h[1]}px tall`;
-}
-document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => { page = b.dataset.p; document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); }));
-$("other").addEventListener("input", draw); $("match").addEventListener("input", () => { draw(); window.table(); }); addEventListener("resize", draw);
-Promise.all(FONTS.map(f => ready(f.name).then(ok => ({ ...f, ok })))).then(list => {
-  draw();
-  window.table = () => {
-    const same = $("match").checked, us = letterSize("Roshnai");
-    window.results = list.map(f => {
-      if (!f.ok) return { name: f.name };
-      const k = same ? us / letterSize(f.name) : 1;
-      return { name: f.name, button: survey(f.name, 16 * k, 44), chip: survey(f.name, 14 * k, 32), badge: survey(f.name, 12 * k, 24), line: lineHeight(f.name) * k, letter: letterSize(f.name), digits: evenDigits(f.name) };
-    });
-    $("t").innerHTML = window.results.map((r, i) => r.button
-      ? `<tr class="${list[i].ours ? "us" : ""}"><td>${r.name}${list[i].naskh ? " (Naskh)" : ""}</td><td>${r.button.clipped} of ${r.button.total}</td><td>${r.chip.clipped} of ${r.chip.total}</td><td>${r.badge.clipped} of ${r.badge.total}</td><td>${r.line.toFixed(2)}</td><td>${r.digits ? "Yes" : "No"}</td></tr>`
-      : `<tr><td>${r.name}</td><td colspan="5">Could not load this font to compare</td></tr>`).join("");
-    $("mode").textContent = same ? "Every font is resized here so its letters match Roshnai's." : "Every font is set at the same size, as an app would.";
-    const noto = window.results[1];
-    $("note").textContent = noto.line ? `Same font size does not mean same letter size: Noto's letters are about ${Math.round((noto.letter / us - 1) * 100)}% taller than Roshnai's. Tick "Make letters the same size" above for the strictest comparison.` : "";
+  const other = $("other").value, k = $("match").checked ? letterSize(ours) / letterSize(other) : 1;
+  const fill = (el, f, z) => {
+    el.style.fontFamily = `"${f}"`; el.style.fontSize = "18px"; el.innerHTML = PAGES[page];
+    const all = [el, ...el.querySelectorAll("*")], sizes = all.map(n => parseFloat(getComputedStyle(n).fontSize));
+    if (z !== 1) all.forEach((n, i) => n.style.fontSize = sizes[i] * z + "px");
   };
-  window.table();
-});
+  fill($("a"), ours, 1); fill($("b"), other, k);
+  const tall = [$("a"), $("b")].map(e => { const r = document.createRange(); r.selectNodeContents(e); return Math.round(r.getBoundingClientRect().height); });
+  $("name").textContent = ours; $("h1").textContent = `${tall[0]}px tall`; $("h2").textContent = `${tall[1]}px tall`;
+}
+function table() {
+  const same = $("match").checked, base = letterSize(ours);
+  window.results = [ours, ...RIVALS[ours]].map(f => {
+    if (!loaded[f]) return { name: f };
+    const k = same ? base / letterSize(f) : 1;
+    return { name: f, button: survey(f, 16 * k, 44), chip: survey(f, 14 * k, 32), badge: survey(f, 12 * k, 24), line: lineHeight(f) * k, digits: evenDigits(f), letter: letterSize(f) };
+  });
+  $("t").innerHTML = window.results.map((r, i) => r.button
+    ? `<tr class="${i ? "" : "us"}"><td>${r.name}</td><td>${r.button.clipped} of ${r.button.total}</td><td>${r.chip.clipped} of ${r.chip.total}</td><td>${r.badge.clipped} of ${r.badge.total}</td><td>${r.line.toFixed(2)}</td><td>${r.digits ? "Yes" : "No"}</td></tr>`
+    : `<tr><td>${r.name}</td><td colspan="5">Could not load this font to compare</td></tr>`).join("");
+  $("mode").textContent = same ? `Every font is resized here so its letters match ${ours}'s.` : "Every font is set at the same size, as an app would.";
+  const near = window.results[1], gap = near.letter ? Math.round((near.letter / base - 1) * 100) : 0;
+  $("note").textContent = gap ? `Same font size does not mean same letter size: ${near.name}'s letters are about ${Math.abs(gap)}% ${gap > 0 ? "taller" : "shorter"} than ${ours}'s. Tick "Make letters the same size" above for the strictest comparison.` : "";
+}
+const refresh = () => { draw(); table(); };
+function choose(f) { ours = f; $("other").replaceChildren(...RIVALS[f].map(n => new Option(n))); $("look").innerHTML = LOOK[f]; refresh(); }
+const LOOK = {
+  "Roshnai": "<li><strong>Mixed lines.</strong> English and numbers sit at the same height as the Urdu. Look at OTP and Rs. on the app screen.</li><li><strong>Small text.</strong> Regular is slightly sturdier than Noto's, so thin strokes and dots hold up.</li><li><strong>Page length.</strong> At the same font size the article is about a quarter shorter than in Noto. With letters matched, the two are nearly equal.</li><li><strong>Amounts.</strong> Urdu digits share one width, so columns of numbers line up.</li>",
+  "Roshnai Kitabat": "<li><strong>Width.</strong> Letters are a fifth narrower than Roshnai's, so newspaper columns hold more words.</li><li><strong>Ink.</strong> Strokes are heavy and edges uneven, like stone printing.</li><li><strong>Variety.</strong> Each letter has three drawings that take turns. Compare the repeated ہے.</li><li><strong>Limits.</strong> It is a display and headline face. For long reading on a phone, choose Roshnai.</li>",
+  "Roshnai Jadeed": "<li><strong>Corners.</strong> Softly rounded, where Alexandria and Cairo are cut square.</li><li><strong>Nuqtas.</strong> Pen-made diamonds instead of round dots.</li><li><strong>Urdu details.</strong> A hanging hook on ہ, a dash for the full stop, and Urdu ۴ ۶ ۷ by default.</li><li><strong>Limits.</strong> It is not Nastaliq. For everyday Urdu text, choose Roshnai.</li>",
+};
+document.querySelectorAll("#pages button").forEach(b => b.addEventListener("click", () => { page = b.dataset.p; press("pages", b); draw(); }));
+document.querySelectorAll("#ours button").forEach(b => b.addEventListener("click", () => { press("ours", b); choose(b.dataset.f); }));
+$("other").addEventListener("input", draw); $("match").addEventListener("input", refresh); addEventListener("resize", draw);
+Promise.all(FONTS.map(f => ready(f).then(ok => loaded[f] = ok))).then(() => choose("Roshnai"));
 </script>
 </body></html>

@@ -8,17 +8,24 @@
 - **Strength.** Regular starts at Noto's 445, so hairlines and dots survive small sizes.
 - **Numbers.** Latin and Urdu digits each have one width, so amounts line up.
 - **Arabic-keyboard input** (`ك ي ه`, `٠-٩`) shows Urdu shapes.
+- **Word gaps.** Noto adds space before a kaf or gaf that starts a piece of text. Android lays text out word
+  by word, so every such word got a double gap there. Removed. The long stroke can now reach slightly
+  past the start of a line, so give text a little side padding.
 - Letter shapes, joining and dot placement are untouched.
 
 ## Roshnai Kitabat, from Roshnai
 
-- Ink spread that fills hairlines and softens corners, and a slow drift so no edge is perfect.
-- Two more drawings of every letter, dealt out in turn by the `calt` feature. Positions are identical to
-  Roshnai, and a check enforces it.
+- **Narrower** by a fifth, as a katib squeezed his hand to fit the column. English keeps its width.
+- **Ink and paper.** Strokes start from Roshnai's heavier weights and spread; edges are nudged unevenly, like
+  stone printing. Line height is 1.80.
+- Two more drawings of every letter, dealt out in turn by the `calt` feature. Positions match
+  Roshnai's, narrowed, and a check enforces it.
 - The letters are Noto's; they are not copied from any historical katib.
 
 ## Roshnai Jadeed, from Alexandria
 
+- **Corners** are rounded, in the Urdu and in Inter, more so as the weight grows.
+- **Nuqtas** are pen-made diamonds instead of round dots.
 - **Numbers.** The Urdu shapes of ۴ ۶ ۷ are the default, and digits have one width.
 - **Full stop.** A real ۔ dash instead of an English period.
 - **Choti he.** A drawn hanging hook replaces the small comma under `ہـ`.

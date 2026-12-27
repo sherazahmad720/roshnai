@@ -1,7 +1,7 @@
 # Every tuning decision, in one place. build.py applies these to the vendored sources.
 
 [names]
-version = "0.300"
+version = "0.400"
 build_date = 2026-12-27       # stamped into the files, so the same sources give the same bytes
 designer = "Noto Nastaliq Urdu: The Noto Project Authors. Inter: Rasmus Andersson and The Inter Project Authors. Adaptation: The Roshnai Project Authors"
 copyright = "Copyright 2026 The Roshnai Project Authors (https://github.com/sherazahmad720/roshnai). Portions Copyright 2022 The Noto Project Authors (https://github.com/notofonts/nastaliq). Portions Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)"
@@ -45,14 +45,17 @@ file_stem = "Roshnai"
 [styles.kitabat]
 family = "Roshnai Kitabat"  # کتابت: the katib's craft of writing by hand
 file_stem = "RoshnaiKitabat"
-# Each cut: the App weight it starts from, then ink spread and hand wobble in font units.
+# Each cut: the Roshnai weight it starts from, ink spread, hand wobble and paper grain in font
+# units, and squeeze, because a katib fitted more words into a column by narrowing his hand.
+line = [1665, -495]         # tighter than Roshnai (1.80), as newspaper columns were
 [styles.kitabat.cuts]
-Regular = { from = 430, spread = 7, wobble = 6 }
-Bold = { from = 660, spread = 9, wobble = 7 }
+Regular = { from = 590, spread = 9, wobble = 11, squeeze = 0.80, grain = 2.6 }
+Bold = { from = 700, spread = 18, wobble = 13, squeeze = 0.82, grain = 2.2 }
 
 [styles.jadeed]
 family = "Roshnai Jadeed"   # جدید: modern
 file_stem = "RoshnaiJadeed"
+corner = [8, 34, 58]        # corner radius at Thin, Regular and Black
 inter_weights = [100, 400, 900]  # Inter weight paired with each Alexandria master
 designer = "Alexandria: Mohamed Gaber, Julieta Ulanovsky. Inter: Rasmus Andersson and The Inter Project Authors. Adaptation: The Roshnai Project Authors"
 copyright = "Copyright 2026 The Roshnai Project Authors (https://github.com/sherazahmad720/roshnai). Portions Copyright 2022 The Alexandria Project Authors (https://github.com/Gue3bara/Alexandria). Portions Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)"

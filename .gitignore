@@ -6,3 +6,4 @@ build/
 _site/
 # early rejected drawings, kept locally only
 archive/
+tests/devices/ios/App/Fonts/

@@ -1,10 +1,10 @@
 // Shared measuring code. Everything shown on the site is measured live in the visitor's browser.
-const FONTS = [
-  { name: "Roshnai", weights: "400 to 700", ours: true },
-  { name: "Noto Nastaliq Urdu", weights: "400 to 700" },
-  { name: "Gulzar", weights: "400" },
-  { name: "Vazirmatn", weights: "100 to 900", naskh: true },
-];
+const RIVALS = {
+  "Roshnai": ["Noto Nastaliq Urdu", "Gulzar", "Vazirmatn"],
+  "Roshnai Kitabat": ["Gulzar", "Noto Nastaliq Urdu", "Roshnai"],
+  "Roshnai Jadeed": ["Alexandria", "Vazirmatn", "Cairo"],
+};
+const FONTS = [...new Set(Object.entries(RIVALS).flat(2))];
 const LABELS = ["رقم بھیجیں", "لاگ اِن کریں", "منسوخ کریں", "محفوظ کریں", "موبائل نمبر", "پاس ورڈ", "ترتیبات", "تلاش کریں", "گھر", "اطلاعات",
   "بل ادا کریں", "کارڈ بلاک کریں", "نیا اکاؤنٹ", "ٹوکری میں ڈالیں", "ڈیلیوری", "ادائیگی کریں", "تصدیق کریں", "پیچھے جائیں", "مدد چاہیے؟", "شیئر کریں",
   "پروفائل", "زبان تبدیل کریں", "خریداری", "السلام علیکم"];
