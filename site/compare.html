@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roshnai beside other Urdu fonts</title>
+<meta name="description" content="The same real Urdu pages set in Roshnai, Noto Nastaliq Urdu, Gulzar and Vazirmatn, measured live in your browser.">
+<link rel="stylesheet" href="fonts/roshnai.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400..700&family=Gulzar&family=Vazirmatn:wght@400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap top"><a class="brand" href="./" lang="ur">روشنائی</a>
+  <nav aria-label="Main"><a href="./#fit">Fit check</a><a href="compare.html" aria-current="page">Compare</a><a href="print.html">Print</a><a href="./#use">Use it</a><a href="https://github.com/sherazahmad720/roshnai">GitHub</a></nav></header>
+<main class="wrap">
+<section style="padding-top:26px">
+  <h1 style="font-size:36px;line-height:1.25;font-weight:600">The same page, set again in Roshnai</h1>
+  <p style="color:var(--soft);max-width:62ch;margin-top:8px">Real Urdu text in identical boxes. Only the font changes.</p>
+  <div class="tools">
+    <div class="seg" role="group" aria-label="Page"><button data-p="article" aria-pressed="true">Article</button><button data-p="app" aria-pressed="false">App screen</button><button data-p="verse" aria-pressed="false">Poetry</button></div>
+    <label><input type="checkbox" id="match"> Make letters the same size</label>
+  </div>
+  <div class="duo" style="margin-top:0">
+    <div class="pane"><header><strong>Roshnai</strong><span id="h1"></span></header><div class="sheet" lang="ur" id="a"></div></div>
+    <div class="pane"><header><select id="other" aria-label="Compare with"><option>Noto Nastaliq Urdu</option><option>Gulzar</option><option>Vazirmatn</option></select><span id="h2"></span></header><div class="sheet" lang="ur" id="b"></div></div>
+  </div>
+</section>
+<section style="padding-top:0">
+  <h2>Measured, not claimed</h2>
+  <p>Your browser just measured these from the fonts themselves, using 24 common app labels. <span id="mode"></span></p>
+  <div class="scroll" style="margin-top:18px"><table><thead><tr><th>Font</th><th>Labels cut off in a 44px button</th><th>Labels cut off in a 32px chip</th><th>Labels cut off in a 24px badge</th><th>Line height</th><th>Urdu digits line up</th></tr></thead><tbody id="t"></tbody></table></div>
+  <p id="note" style="color:var(--soft);max-width:70ch;margin-top:14px"></p>
+</section>
+<section style="padding-top:0">
+  <h2>What to look for</h2>
+  <ul style="max-width:66ch;padding-left:20px;margin:12px 0 0">
+    <li><strong>Mixed lines.</strong> English words and numbers sit at the same size as the Urdu, with one weight. Look at OTP and Rs. on the app screen.</li>
+    <li><strong>Small text.</strong> Roshnai's Regular is slightly sturdier than Noto's, so thin strokes and dots hold up.</li>
+    <li><strong>Page length.</strong> At the same font size the article is about a quarter shorter than in Noto. With letters matched in size, the two come out nearly equal, and Gulzar is much longer.</li>
+    <li><strong>Amounts.</strong> Urdu digits share one width, so columns of numbers line up.</li>
+  </ul>
+</section>
+<section style="padding-top:0">
+  <h2>When another font is the better choice</h2>
+  <p>Roshnai is tuned for interfaces and mixed Urdu and English text. For long books or a softer literary page, try Gulzar. For languages beyond Urdu, Noto Nastaliq Urdu is the reference, and Roshnai is built on its letters. If you need the shortest possible lines, a Naskh face like Vazirmatn, or Roshnai Jadeed, takes less height than any Nastaliq.</p>
+  <div class="row" style="margin-top:22px"><a class="btn" href="https://github.com/sherazahmad720/roshnai/discussions">Vote for your favourite</a><a class="btn quiet" href="print.html">See it in print</a></div>
+</section>
+</main>
+<footer><div class="wrap"><p>Article text: <a href="https://ur.wikipedia.org/w/index.php?oldid=12145694">خط نستعلیق, Urdu Wikipedia</a>, shortened, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Verses: Mirza Ghalib, public domain. App screen: made for this page.</p></div></footer>
+<script src="measure.js"></script><script src="article.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+let page = "article";
+function draw() {
+  const other = $("other").value, k = $("match").checked ? letterSize("Roshnai") / letterSize(other) : 1;
+  const css = (el, f, z) => { el.style.fontFamily = `"${f}"`; el.style.fontSize = "18px"; el.style.zoom = 1; el.innerHTML = PAGES[page];
+    if (z !== 1) for (const n of [el, ...el.querySelectorAll("*")]) n.dataset.z = parseFloat(getComputedStyle(n).fontSize);
+    if (z !== 1) for (const n of [el, ...el.querySelectorAll("*")]) n.style.fontSize = n.dataset.z * z + "px"; };
+  css($("a"), "Roshnai", 1); css($("b"), other, k);
+  const h = [$("a"), $("b")].map(e => { const r = document.createRange(); r.selectNodeContents(e); return Math.round(r.getBoundingClientRect().height); });
+  $("h1").textContent = `${h[0]}px tall`; $("h2").textContent = `${h[1]}px tall`;
+}
+document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => { page = b.dataset.p; document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); }));
+$("other").addEventListener("input", draw); $("match").addEventListener("input", () => { draw(); window.table(); }); addEventListener("resize", draw);
+Promise.all(FONTS.map(f => ready(f.name).then(ok => ({ ...f, ok })))).then(list => {
+  draw();
+  window.table = () => {
+    const same = $("match").checked, us = letterSize("Roshnai");
+    window.results = list.map(f => {
+      if (!f.ok) return { name: f.name };
+      const k = same ? us / letterSize(f.name) : 1;
+      return { name: f.name, button: survey(f.name, 16 * k, 44), chip: survey(f.name, 14 * k, 32), badge: survey(f.name, 12 * k, 24), line: lineHeight(f.name) * k, letter: letterSize(f.name), digits: evenDigits(f.name) };
+    });
+    $("t").innerHTML = window.results.map((r, i) => r.button
+      ? `<tr class="${list[i].ours ? "us" : ""}"><td>${r.name}${list[i].naskh ? " (Naskh)" : ""}</td><td>${r.button.clipped} of ${r.button.total}</td><td>${r.chip.clipped} of ${r.chip.total}</td><td>${r.badge.clipped} of ${r.badge.total}</td><td>${r.line.toFixed(2)}</td><td>${r.digits ? "Yes" : "No"}</td></tr>`
+      : `<tr><td>${r.name}</td><td colspan="5">Could not load this font to compare</td></tr>`).join("");
+    $("mode").textContent = same ? "Every font is resized here so its letters match Roshnai's." : "Every font is set at the same size, as an app would.";
+    const noto = window.results[1];
+    $("note").textContent = noto.line ? `Same font size does not mean same letter size: Noto's letters are about ${Math.round((noto.letter / us - 1) * 100)}% taller than Roshnai's. Tick "Make letters the same size" above for the strictest comparison.` : "";
+  };
+  window.table();
+});
+</script>
+</body></html>

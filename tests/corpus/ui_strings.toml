@@ -1,0 +1,138 @@
+# Real bilingual UI strings. Every entry is shaped at every test weight.
+#   text      logical-order Unicode, exactly as an app would send it
+#   vowelled  true = stacked aerab; left out of the button-fit measurement
+
+[[string]]
+id = "otp"
+text = "آپ کا OTP کوڈ 4829 ہے"
+[[string]]
+id = "login"
+text = "لاگ اِن کریں"
+[[string]]
+id = "signup"
+text = "نیا اکاؤنٹ بنائیں"
+[[string]]
+id = "send_money"
+text = "رقم بھیجیں"
+[[string]]
+id = "balance"
+text = "موجودہ بیلنس: Rs. 12,450.75"
+[[string]]
+id = "balance_urdu_digits"
+text = "کل رقم ۱۲٬۴۵۰٫۷۵ روپے"
+[[string]]
+id = "phone"
+text = "موبائل نمبر +92 300 1234567"
+[[string]]
+id = "cnic"
+text = "شناختی کارڈ نمبر 35202-1234567-1"
+[[string]]
+id = "transfer_ok"
+text = "Transfer کامیاب ہو گیا ✓"
+[[string]]
+id = "bank_app"
+text = "HBL یا JazzCash سے ادائیگی کریں"
+[[string]]
+id = "password"
+text = "پاس ورڈ بھول گئے؟"
+[[string]]
+id = "email"
+text = "اپنا ای میل درج کریں (name@example.com)"
+[[string]]
+id = "settings"
+text = "ترتیبات"
+[[string]]
+id = "home"
+text = "گھر"
+[[string]]
+id = "search"
+text = "تلاش کریں…"
+[[string]]
+id = "cancel"
+text = "منسوخ کریں"
+[[string]]
+id = "cart"
+text = "ٹوکری میں ڈالیں"
+[[string]]
+id = "delivery"
+text = "ڈیلیوری 24 گھنٹوں میں"
+[[string]]
+id = "discount"
+text = "٪۲۰ رعایت، آج ہی خریدیں۔"
+[[string]]
+id = "error_network"
+text = "انٹرنیٹ کنکشن چیک کریں؛ دوبارہ کوشش کریں۔"
+[[string]]
+id = "terms"
+text = "میں Terms & Conditions سے متفق ہوں"
+[[string]]
+id = "dashboard"
+text = "Dashboard پر واپس جائیں"
+[[string]]
+id = "notifications"
+text = "3 نئی اطلاعات"
+[[string]]
+id = "retroflex"
+text = "ٹھیک ہے، بڑا ڈبہ پڑھیں"
+[[string]]
+id = "retroflex_stack"
+text = "ٹٹو اڈا گڑیا لڑکا کھڑکی چٹھی"
+[[string]]
+id = "aspirates"
+text = "بھ پھ تھ ٹھ جھ چھ دھ ڈھ رھ ڑھ کھ گھ لھ مھ نھ"
+[[string]]
+id = "aspirates_words"
+text = "بھائی پھول تھوڑا ٹھنڈا جھیل چھوٹا دھوپ ڈھول کھانا گھڑی"
+[[string]]
+id = "three_hehs"
+text = "ہم ہمہ کہہ جگہ بھی مدرسۂ حیاۃ"
+[[string]]
+id = "yeh_family"
+text = "کی کے گئی ہوئے بیٹی شے مئی"
+[[string]]
+id = "noon_ghunna"
+text = "ماں کہاں نہیں ہوں کنواں"
+[[string]]
+id = "sibilants"
+text = "صحت ضرورت سمجھ شخص ژالہ ثبوت"
+[[string]]
+id = "tall_letters"
+text = "ظلم طلبا گلگت لاکھ عظیم"
+[[string]]
+id = "jeem_family"
+text = "جج چچا حجاج خرچ بیچ صبح تاریخ"
+[[string]]
+id = "ain_qaf"
+text = "عوام شروع جمع معلق غلط فوق حقیقی"
+[[string]]
+id = "pakistan"
+text = "پاکستان زندہ باد"
+[[string]]
+id = "zwnj"
+text = "خوب\u200Cصورت"
+[[string]]
+id = "arabic_keyboard_input"
+text = "كيا يه ٹھيك هے؟"
+[[string]]
+id = "decomposed_input"
+text = "آپ گئی"
+[[string]]
+id = "lillah"
+text = "الحمد للہ"
+[[string]]
+id = "salam"
+text = "السلام علیکم"
+[[string]]
+id = "aerab"
+text = "مُحَمَّد عِلم اُردُو کِتاب ثُمَّ"
+vowelled = true
+[[string]]
+id = "aerab_dense"
+text = "بِسْمِ گُلّ چَچِ فوراً مرکّبٌ لَا"
+vowelled = true
+[[string]]
+id = "tabular_latin"
+text = "0123456789"
+[[string]]
+id = "tabular_urdu"
+text = "۰۱۲۳۴۵۶۷۸۹"

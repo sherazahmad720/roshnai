@@ -1,0 +1,17 @@
+[project]
+name = "roshnai"
+version = "0.3.0"
+description = "Open-source Urdu font family: Nastaliq for app screens, a newspaper hand, and a modern style"
+requires-python = ">=3.12,<3.14"
+license = "OFL-1.1"
+dependencies = [
+  "fonttools[woff]>=4.69",
+  "fontmake[repacker]>=3.12",
+  "ufo2ft>=3.11",
+  "ufoLib2>=0.19",
+  "uharfbuzz>=0.57",
+  "skia-pathops>=0.8",
+]
+
+[tool.uv]
+package = false

@@ -1,0 +1,19 @@
+name: A letter or word looks wrong
+description: Wrong shape, bad joining, touching dots, cut-off text
+labels: [shape]
+body:
+  - type: input
+    id: text
+    attributes: { label: The Urdu text, description: "Paste it as text, not only in a picture" }
+    validations: { required: true }
+  - type: dropdown
+    id: style
+    attributes: { label: Font, options: [Roshnai, Roshnai Kitabat, Roshnai Jadeed] }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: What is wrong, description: "A screenshot helps, and so does a picture of how it should look" }
+    validations: { required: true }
+  - type: input
+    id: where
+    attributes: { label: Where you saw it, placeholder: "Android 15, Flutter, 16px, Bold" }

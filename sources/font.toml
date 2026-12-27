@@ -1,0 +1,76 @@
+# Every tuning decision, in one place. build.py applies these to the vendored sources.
+
+[names]
+version = "0.300"
+build_date = 2026-12-27       # stamped into the files, so the same sources give the same bytes
+designer = "Noto Nastaliq Urdu: The Noto Project Authors. Inter: Rasmus Andersson and The Inter Project Authors. Adaptation: The Roshnai Project Authors"
+copyright = "Copyright 2026 The Roshnai Project Authors (https://github.com/sherazahmad720/roshnai). Portions Copyright 2022 The Noto Project Authors (https://github.com/notofonts/nastaliq). Portions Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)"
+license = "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org"
+license_url = "https://openfontlicense.org"
+project_url = "https://github.com/sherazahmad720/roshnai"
+vendor_id = "NONE"
+
+[size]
+# Noto draws on a 1000-unit em with a very tall alef. A bigger em makes the same outlines
+# smaller, without moving a single point: 16px Urdu then matches 16px Inter.
+units_per_em = 1200
+latin_scale = 0.93          # Inter, relative to its own size
+
+[metrics]
+# In font units. (ascender - descender) / em = line-height. Noto ships 2.50.
+# The split puts the middle of typical ink in the middle of the line, so labels look centred.
+ascender = 1730
+descender = -610
+win_ascent = 2330           # Windows clip box: tall words and aerab spill, never clip
+win_descent = 960
+
+[weight]
+# The whole axis starts slightly inside Noto's range: "Regular" is Noto at 445, which
+# thickens hairlines and dots together so they survive 14-16px.
+minimum = 400
+default = 400
+maximum = 700
+strengthen = 0.15           # 0 = Noto's own Regular, 1 = Noto Bold
+
+[instances]
+Regular = 400
+Medium = 500
+SemiBold = 600
+Bold = 700
+
+[styles.app]
+family = "Roshnai"          # روشنائی: ink, from roshni, light
+file_stem = "Roshnai"
+
+[styles.kitabat]
+family = "Roshnai Kitabat"  # کتابت: the katib's craft of writing by hand
+file_stem = "RoshnaiKitabat"
+# Each cut: the App weight it starts from, then ink spread and hand wobble in font units.
+[styles.kitabat.cuts]
+Regular = { from = 430, spread = 7, wobble = 6 }
+Bold = { from = 660, spread = 9, wobble = 7 }
+
+[styles.jadeed]
+family = "Roshnai Jadeed"   # جدید: modern
+file_stem = "RoshnaiJadeed"
+inter_weights = [100, 400, 900]  # Inter weight paired with each Alexandria master
+designer = "Alexandria: Mohamed Gaber, Julieta Ulanovsky. Inter: Rasmus Andersson and The Inter Project Authors. Adaptation: The Roshnai Project Authors"
+copyright = "Copyright 2026 The Roshnai Project Authors (https://github.com/sherazahmad720/roshnai). Portions Copyright 2022 The Alexandria Project Authors (https://github.com/Gue3bara/Alexandria). Portions Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)"
+[styles.jadeed.size]
+units_per_em = 1260         # Alexandria on a larger em: its alef then matches Roshnai's
+latin_scale = 0.93          # same English size as Roshnai
+[styles.jadeed.metrics]     # line-height 1.50
+ascender = 1220
+descender = -670
+win_ascent = 1700
+win_descent = 800
+[styles.jadeed.instances]
+Thin = 100
+ExtraLight = 200
+Light = 300
+Regular = 400
+Medium = 500
+SemiBold = 600
+Bold = 700
+ExtraBold = 800
+Black = 900

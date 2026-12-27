@@ -1,0 +1,8 @@
+Roshnai is made by:
+  Sherazi (https://github.com/sherazahmad720)
+
+It adapts the work of:
+  Noto Nastaliq Urdu   The Noto Project Authors, https://github.com/notofonts/nastaliq
+  Alexandria           Mohamed Gaber, Julieta Ulanovsky and The Alexandria Project Authors,
+                       https://github.com/googlefonts/Alexandria
+  Inter                Rasmus Andersson and The Inter Project Authors, https://github.com/rsms/inter
