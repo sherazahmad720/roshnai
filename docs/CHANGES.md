@@ -22,6 +22,14 @@
   Roshnai's, narrowed, and a check enforces it.
 - The letters are Noto's; they are not copied from any historical katib.
 
+## Roshnai Surkhi, from Alexandria
+
+- **Heavier, narrower, taller.** Black is pushed 20% further, then squeezed to 78% and drawn 16% taller.
+- **Stretch.** The `KSHD` axis lengthens every joining stroke by the same step, so words grow and stay joined.
+- **Slant.** The `slnt` axis leans the letters up to 12 degrees.
+- **Dots** are large diamonds, because dots decide whether a tiny word can be read.
+- Same Urdu numbers, full stop, hook and gaf repairs as Jadeed. Latin is Inter, narrowed.
+
 ## Roshnai Jadeed, from Alexandria
 
 - **Corners** are rounded, in the Urdu and in Inter, more so as the weight grows.

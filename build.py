@@ -24,6 +24,7 @@ from fontTools.varLib import instancer
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import kitabat  # noqa: E402
+from surkhi import compile_surkhi  # noqa: E402
 from adapt import compile_app, compile_jadeed, rename  # noqa: E402
 
 FONTS, CACHE = ROOT / "fonts", ROOT / "build"
@@ -74,10 +75,20 @@ def cut_kitabat(app: Path, name: str) -> tuple[str, TTFont]:
     return name, font
 
 
+def cut_surkhi(src: Path, name: str) -> tuple[str, TTFont]:
+    """Ready-made files for thumbnail and video apps that have no sliders."""
+    style = CFG["styles"]["surkhi"]
+    at = {"wght": 900, "KSHD": 0, "slnt": 0} | style["cuts"][name]
+    font = instancer.instantiateVariableFont(TTFont(src), at)
+    family = style["family"] if name == "Black" else f"{style['family']} {name}"
+    rename(font, {"family": family, "file_stem": style["file_stem"] if name == "Black" else f"{style['file_stem']}{name}"}, "Regular", bold=False)
+    return name, font
+
+
 def stylesheet() -> None:
     """One CSS file that loads the whole family."""
     faces = []
-    for st in (CFG["styles"]["app"], CFG["styles"]["jadeed"]):
+    for st in (CFG["styles"]["app"], CFG["styles"]["jadeed"], CFG["styles"]["surkhi"]):
         weights = (st.get("instances") or CFG["instances"]).values()
         faces.append((st["family"], f"{min(weights)} {max(weights)}", st["file_stem"]))
     hand = CFG["styles"]["kitabat"]
@@ -94,20 +105,25 @@ def main() -> int:
     ap.add_argument("--no-check", action="store_true", help="skip the HarfBuzz checks")
     args = ap.parse_args()
 
-    app_style, hand, jadeed = (CFG["styles"][k] for k in ("app", "kitabat", "jadeed"))
+    app_style, hand, jadeed, surkhi = (CFG["styles"][k] for k in ("app", "kitabat", "jadeed", "surkhi"))
     with ProcessPoolExecutor() as pool:
-        print(f"Building {app_style['family']} and {jadeed['family']}", flush=True)
+        print(f"Building {app_style['family']}, {jadeed['family']} and {surkhi['family']}", flush=True)
+        masters(ALEXANDRIA)  # two styles share it, so convert it once before they start
         jobs = [(st, pool.submit(fn, masters(src), CFG, st)) for st, fn, src in
-                ((app_style, compile_app, NOTO), (jadeed, compile_jadeed, ALEXANDRIA))]
+                ((app_style, compile_app, NOTO), (jadeed, compile_jadeed, ALEXANDRIA), (surkhi, compile_surkhi, ALEXANDRIA))]
         built = {}
         for st, job in jobs:
-            built[st["file_stem"]] = save(job.result(), FONTS / "variable" / f"{st['file_stem']}[wght].ttf")
+            built[st["file_stem"]] = save(job.result(), FONTS / "variable" / f"{st['file_stem']}[{'KSHD,slnt,wght' if st is surkhi else 'wght'}].ttf")
             web(built[st["file_stem"]], st["file_stem"])
         app = built[app_style["file_stem"]]
         print(f"Building {hand['family']}" + (" and static cuts" if args.static else ""), flush=True)
         hands = [pool.submit(cut_kitabat, app, name) for name in hand["cuts"]]
         cuts = [(st["file_stem"], pool.submit(cut_static, built[st["file_stem"]], name, w))
                 for st in (app_style, jadeed) for name, w in (st.get("instances") or CFG["instances"]).items()] if args.static else []
+        loud = [pool.submit(cut_surkhi, built[surkhi["file_stem"]], name) for name in surkhi["cuts"]] if args.static else []
+        for job in loud:
+            name, font = job.result()
+            save(font, FONTS / "static" / f"{surkhi['file_stem']}-{name}.ttf")
         for job in hands:
             name, font = job.result()
             web(save(font, FONTS / "static" / f"{hand['file_stem']}-{name}.ttf"), f"{hand['file_stem']}-{name}")

@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Roshnai beside other Urdu fonts</title>
-<meta name="description" content="The same real Urdu pages set in all three Roshnai fonts and in Noto Nastaliq Urdu, Gulzar, Alexandria, Cairo and Vazirmatn, measured live in your browser.">
+<meta name="description" content="The same real Urdu pages set in all four Roshnai fonts and in Noto Nastaliq Urdu, Gulzar, Alexandria, Cairo and Vazirmatn, measured live in your browser.">
 <link rel="stylesheet" href="fonts/roshnai.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400..700&family=Gulzar&family=Vazirmatn:wght@400..700&family=Alexandria:wght@400..700&family=Cairo:wght@400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400..700&family=Gulzar&family=Vazirmatn:wght@400..700&family=Alexandria:wght@400..700&family=Cairo:wght@400..900&family=Lalezar&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="wrap top"><a class="brand" href="./" lang="ur">روشنائی</a>
-  <nav aria-label="Main"><a href="./#apps">In apps</a><a href="./#fit">Fit check</a><a href="compare.html" aria-current="page">Compare</a><a href="print.html">Print</a><a href="./#use">Use it</a><a href="https://github.com/sherazahmad720/roshnai">GitHub</a></nav></header>
+  <nav aria-label="Main"><a href="./#why">Why Roshnai</a><a href="./#video">Video</a><a href="./#fit">Fit check</a><a href="compare.html" aria-current="page">Compare</a><a href="print.html">Print</a><a href="./#use">Use it</a><a href="https://github.com/sherazahmad720/roshnai">GitHub</a></nav></header>
 <main class="wrap">
 <section style="padding-top:26px">
   <h1 style="font-size:36px;line-height:1.25;font-weight:600">The same page in every font</h1>
-  <p style="color:var(--soft);max-width:62ch;margin-top:8px">Pick one of the three Roshnai fonts and a rival. Real Urdu text, identical boxes; only the font changes.</p>
-  <div class="tools" style="padding-bottom:0"><div class="seg" id="ours" role="group" aria-label="Roshnai font"><button data-f="Roshnai" aria-pressed="true">Roshnai</button><button data-f="Roshnai Kitabat" aria-pressed="false">Kitabat</button><button data-f="Roshnai Jadeed" aria-pressed="false">Jadeed</button></div></div>
+  <p style="color:var(--soft);max-width:62ch;margin-top:8px">Pick one of the four Roshnai fonts and a rival. Real Urdu text, identical boxes; only the font changes.</p>
+  <div class="tools" style="padding-bottom:0"><div class="seg" id="ours" role="group" aria-label="Roshnai font"><button data-f="Roshnai" aria-pressed="true">Roshnai</button><button data-f="Roshnai Kitabat" aria-pressed="false">Kitabat</button><button data-f="Roshnai Jadeed" aria-pressed="false">Jadeed</button><button data-f="Roshnai Surkhi" aria-pressed="false">Surkhi</button></div></div>
   <div class="tools">
-    <div class="seg" id="pages" role="group" aria-label="Page"><button data-p="article" aria-pressed="true">Article</button><button data-p="news" aria-pressed="false">Newspaper</button><button data-p="app" aria-pressed="false">App screen</button><button data-p="verse" aria-pressed="false">Poetry</button></div>
+    <div class="seg" id="pages" role="group" aria-label="Page"><button data-p="article" aria-pressed="true">Article</button><button data-p="news" aria-pressed="false">Newspaper</button><button data-p="app" aria-pressed="false">App screen</button><button data-p="verse" aria-pressed="false">Poetry</button><button data-p="thumb" aria-pressed="false">Thumbnail</button></div>
     <label><input type="checkbox" id="match"> Make letters the same size</label>
   </div>
   <div class="duo" style="margin-top:0">
@@ -78,10 +78,11 @@ function choose(f) { ours = f; $("other").replaceChildren(...RIVALS[f].map(n => 
 const LOOK = {
   "Roshnai": "<li><strong>Mixed lines.</strong> English and numbers sit at the same height as the Urdu. Look at OTP and Rs. on the app screen.</li><li><strong>Small text.</strong> Regular is slightly sturdier than Noto's, so thin strokes and dots hold up.</li><li><strong>Page length.</strong> At the same font size the article is about a quarter shorter than in Noto. With letters matched, the two are nearly equal.</li><li><strong>Amounts.</strong> Urdu digits share one width, so columns of numbers line up.</li>",
   "Roshnai Kitabat": "<li><strong>Width.</strong> Letters are a fifth narrower than Roshnai's, so newspaper columns hold more words.</li><li><strong>Ink.</strong> Strokes are heavy and edges uneven, like stone printing.</li><li><strong>Variety.</strong> Each letter has three drawings that take turns. Compare the repeated ہے.</li><li><strong>Limits.</strong> It is a display and headline face. For long reading on a phone, choose Roshnai.</li>",
+  "Roshnai Surkhi": "<li><strong>Size.</strong> Narrow and tall, so a short title fills a thumbnail.</li><li><strong>Dots.</strong> Large nuqtas keep words readable when the picture is tiny.</li><li><strong>Motion.</strong> Weight, stretch and slant can all be animated.</li><li><strong>Limits.</strong> Headlines only. Lalezar is also excellent for thumbnails if you want a rounder, retro mood.</li>",
   "Roshnai Jadeed": "<li><strong>Corners.</strong> Softly rounded, where Alexandria and Cairo are cut square.</li><li><strong>Nuqtas.</strong> Pen-made diamonds instead of round dots.</li><li><strong>Urdu details.</strong> A hanging hook on ہ, a dash for the full stop, and Urdu ۴ ۶ ۷ by default.</li><li><strong>Limits.</strong> It is not Nastaliq. For everyday Urdu text, choose Roshnai.</li>",
 };
 document.querySelectorAll("#pages button").forEach(b => b.addEventListener("click", () => { page = b.dataset.p; press("pages", b); draw(); }));
-document.querySelectorAll("#ours button").forEach(b => b.addEventListener("click", () => { press("ours", b); choose(b.dataset.f); }));
+document.querySelectorAll("#ours button").forEach(b => b.addEventListener("click", () => { press("ours", b); if (b.dataset.f === "Roshnai Surkhi") { page = "thumb"; press("pages", document.querySelector("[data-p=thumb]")); } choose(b.dataset.f); }));
 $("other").addEventListener("input", draw); $("match").addEventListener("input", refresh); addEventListener("resize", draw);
 Promise.all(FONTS.map(f => ready(f).then(ok => loaded[f] = ok))).then(() => choose("Roshnai"));
 </script>

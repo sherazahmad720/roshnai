@@ -1,3 +1,10 @@
+# 0.5.0
+
+- **New: Roshnai Surkhi**, a headline font for YouTube thumbnails, reels, posters and animated video. Weight,
+  stretch (kashida) and slant can all be animated. Static files for Canva, CapCut and Photoshop are included.
+- The website now shows why to use the fonts, which one fits which job, and how to use them in video.
+- Roshnai, Kitabat and Jadeed are unchanged.
+
 # 0.4.0
 
 The three fonts now look like three fonts, and they have been run in native apps.

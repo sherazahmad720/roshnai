@@ -12,6 +12,7 @@
   bilingual  digits are tabular, English sits on the shared baseline and matches alef
   outlines   no stroke crumples between the drawn weights
   jadeed     Urdu numbers by default, a dash for a full stop, a real hook on choti he
+  surkhi     joins hold and ink stays whole while weight, stretch and slant move together
   kitabat    same glyphs in the same places as the App font, with the drawings alternating
 """
 
@@ -41,6 +42,7 @@ CFG = tomllib.loads((ROOT / "sources" / "font.toml").read_text())
 CORPUS = tomllib.loads((ROOT / "tests" / "corpus" / "ui_strings.toml").read_text())["string"]
 APP = ROOT / "fonts" / "variable" / f"{CFG['styles']['app']['file_stem']}[wght].ttf"
 JADEED = ROOT / "fonts" / "variable" / f"{CFG['styles']['jadeed']['file_stem']}[wght].ttf"
+SURKHI = ROOT / "fonts" / "variable" / f"{CFG['styles']['surkhi']['file_stem']}[KSHD,slnt,wght].ttf"
 KITABAT = CFG["styles"]["kitabat"]
 BUTTON, TEXT_PX, MAX_KB = 44, 16, 400
 LABEL = 24  # longer strings are sentences, not button labels
@@ -72,14 +74,14 @@ class Shaped:
 
 
 class Face:
-    def __init__(self, path: Path, wght: float | None = None):
+    def __init__(self, path: Path, wght: float | dict | None = None):
         tt = TTFont(path, lazy=True)
         self.order, self.cmap = tt.getGlyphOrder(), tt.getBestCmap()
         self.gid = {n: i for i, n in enumerate(self.order)}
         self.marks = {n for n, c in tt["GDEF"].table.GlyphClassDef.classDefs.items() if c == 3}
         self.font = hb.Font(hb.Face(hb.Blob.from_file_path(str(path))))
         if wght is not None:
-            self.font.set_variations({"wght": wght})
+            self.font.set_variations(wght if isinstance(wght, dict) else {"wght": wght})
         self._paths: dict[str, pathops.Path] = {}
 
     def shape(self, text: str, rtl: bool) -> list[Shaped]:
@@ -209,7 +211,7 @@ def check_file(path: Path, r: Report, limit: int = MAX_KB, cfg: dict = CFG) -> N
 def check_strings(path: Path, wght: float | None, cfg: dict = CFG):
     """-> (report, per-string (id, clear px, centre offset px))"""
     r, face, m, rows = Report(), Face(path, wght), cfg["metrics"], []
-    label = f"{path.stem} {wght or ''}".strip()
+    label = f"{path.stem.split('[')[0]} {'/'.join(map(str, wght.values())) if isinstance(wght, dict) else wght or ''}".strip()
     mid = (m["ascender"] + m["descender"]) / 2
     for item in CORPUS:
         where, lo, hi = f"[{label}] {item['id']}", 0.0, 0.0
@@ -242,7 +244,7 @@ def check_strings(path: Path, wght: float | None, cfg: dict = CFG):
         if not item.get("vowelled"):
             px = TEXT_PX / cfg["size"]["units_per_em"]
             rows.append((item["id"], BUTTON / 2 - max(hi - mid, mid - lo) * px, ((hi + lo) / 2 - mid) * px))
-    for d in ("0123456789", "۰۱۲۳۴۵۶۷۸۹"):
+    for d in ("0123456789", "۰۱۲۳۴۵۶۷۸۹") if not cfg.get("headline") else ():
         r.ok(len({face.advance(c) for c in d}) == 1, f"[{label}] {d} are not tabular")
     top = lambda c: next(b for g in face.shape(c, c != "H") if (b := face.box(g)))
     r.ok(abs(top("H")[0]) <= 20 and abs(top("4")[0]) <= 20, f"[{label}] English does not sit on the baseline")
@@ -292,6 +294,22 @@ def check_jadeed(wght: int):
     return r, None, []
 
 
+def check_surkhi():
+    """The stretch axis must lengthen joined words, only where letters join, by an even step."""
+    r = Report()
+    plain, wide = (Face(SURKHI, {"wght": 900, "KSHD": k}) for k in (0, 100))
+    width = lambda f, t: sum(g.adv for g in f.shape(t, True))
+    step = width(wide, "بب") - width(plain, "بب")
+    r.ok(step > 300, f"[Surkhi] one join only grows by {step}")
+    for word, joins in {"ا": 0, "دور": 0, "نہیں": 3, "بتاتا": 3, "سستا": 3, "محبت": 3, "کہا": 2, "بھائی": 3, "گھر": 2}.items():
+        grown = width(wide, word) - width(plain, word)
+        r.ok(abs(grown - joins * step) <= 8 * max(joins, 1), f"[Surkhi] {word} grows by {grown}, expected {joins} x {step}")
+    for t in ("ہے", "چچا"):
+        dots = [sum(1 for g in f.shape(t, True) if g.name in f.marks) for f in (plain, wide)]
+        r.ok(dots[0] == dots[1], f"[Surkhi] {t} loses marks when stretched")
+    return r, None, []
+
+
 def check_kitabat(cut: str):
     """Kitabat must place everything exactly where Roshnai does, only narrower."""
     r = Report()
@@ -332,7 +350,9 @@ def main() -> int:
     jadeed = {**CFG, **{k: CFG["styles"]["jadeed"][k] for k in ("size", "metrics")}}
     up, down = KITABAT["line"]
     hand = {**CFG, "metrics": {**CFG["metrics"], "ascender": up, "descender": down}}
+    loud = {**CFG, **{k: CFG["styles"]["surkhi"][k] for k in ("size", "metrics")}, "headline": True}
     check_file(APP, r)
+    check_file(SURKHI, r, cfg=loud)
     check_file(JADEED, r, cfg=jadeed)
     hands = {c: ROOT / "fonts" / "static" / f"{KITABAT['file_stem']}-{c}.ttf" for c in KITABAT["cuts"]}
     for p in hands.values():
@@ -343,6 +363,9 @@ def main() -> int:
         jobs += [pool.submit(check_kitabat, c) for c in hands]
         jobs += [pool.submit(check_strings, JADEED, w, jadeed) for w in (100, 400, 650, 900)]
         jobs += [pool.submit(check_jadeed, w) for w in (100, 400, 650, 900)]
+        jobs += [pool.submit(check_strings, SURKHI, {"wght": w, "KSHD": k, "slnt": s}, loud)
+                 for w, k, s in ((900, 0, 0), (400, 0, 0), (900, 100, 0), (650, 40, -6), (400, 100, -12))]
+        jobs += [pool.submit(check_surkhi), pool.submit(check_outlines, SURKHI, [400, 525, 650, 775, 900])]
         jobs += [pool.submit(check_outlines, APP, [400, 550, 700]), pool.submit(check_outlines, JADEED, [100, 250, 400, 650, 900])]
         results = [j.result() for j in jobs]
     lines = []

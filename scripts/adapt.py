@@ -179,15 +179,20 @@ def _alias_arabic(font: TTFont) -> None:
 
 def _finish(vf: TTFont, cfg: dict) -> None:
     from fontTools.ttLib.tables._f_v_a_r import NamedInstance
+    others = {ax.axisTag: ax.defaultValue for ax in vf["fvar"].axes if ax.axisTag != "wght"}
     vf["fvar"].instances = []
     values = []
     for name, x in cfg["instances"].items():
         inst = NamedInstance()
         inst.subfamilyNameID = vf["name"].addMultilingualName({"en": name}, ttFont=vf)
-        inst.coordinates = {"wght": x}
+        inst.coordinates = {"wght": x, **others}
         vf["fvar"].instances.append(inst)
         values.append({"name": name, "value": x, **({"flags": 2, "linkedValue": 700} if name == "Regular" else {})})
-    buildStatTable(vf, [{"tag": "wght", "name": "Weight", "ordering": 0, "values": values}], elidedFallbackName=2)
+    axes = [{"tag": "wght", "name": "Weight", "ordering": 0, "values": values}]
+    if others:
+        axes += [{"tag": "KSHD", "name": "Kashida", "ordering": 1, "values": [{"name": "Normal", "value": 0, "flags": 2}, {"name": "Stretched", "value": 100}]},
+                 {"tag": "slnt", "name": "Slant", "ordering": 2, "values": [{"name": "Upright", "value": 0, "flags": 2}, {"name": "Slanted", "value": -12}]}]
+    buildStatTable(vf, axes, elidedFallbackName=2)
     glyf = vf["glyf"]
     for n in vf.getGlyphOrder():  # overlapping strokes: stop CoreText from cutting holes
         g = glyf[n]
@@ -269,11 +274,11 @@ def _urdu_full_stop(ufo: Font) -> None:
     g.width = round(x1 + 85)
 
 
-def _choti_he_hook(ufo: Font) -> None:
+def _choti_he_hook(ufo: Font, least: float = 0) -> None:
     """Replace the shrunken comma under initial choti he with a proper hanging hook."""
     g, t = ufo["hehgoal-ar.init"], _band(ufo)
     g.components = [c for c in g.components if c.baseGlyph != "comma-ar"]
-    w = t * (0.96 - 0.0026 * t)  # thinner than the letter in heavy weights, to stay open
+    w = max(t * (0.96 - 0.0026 * t), t * least)  # thinner than the letter in heavy weights, to stay open
     top, x = -58, 112 - t * 0.22
     floor = top - 178 - t * 0.42
     path = [K(x + 14, top, 258), K(x - 14, (top + floor) / 2 + 12, 270), K(x + 42 + w * .2, floor + w / 2, 0),

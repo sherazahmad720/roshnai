@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Roshnai, open-source Urdu fonts for screens and print</title>
-<meta name="description" content="Roshnai is a free, open-source Urdu font family: real Nastaliq that fits app buttons, a hand-written newspaper style, and a modern geometric style. Try it with your own text.">
+<title>Roshnai: free Urdu fonts for apps, brands, thumbnails and video</title>
+<meta name="description" content="Roshnai is a free, open-source Urdu font family: real Nastaliq for apps, a newspaper face, a modern style, and a headline font for YouTube thumbnails and animated video. Try them with your own text.">
 <meta property="og:title" content="Roshnai: open-source Urdu fonts">
-<meta property="og:description" content="Real Nastaliq that fits app buttons, a newspaper hand, and a modern style. Free and open source.">
+<meta property="og:description" content="Free Urdu fonts for apps, newspapers, brands, YouTube thumbnails and animated video.">
 <meta property="og:image" content="https://sherazahmad720.github.io/roshnai/img/social.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,11 +18,11 @@
 </head>
 <body class="home">
 <main>
-<h1 class="sr">Roshnai: free, open-source Urdu fonts</h1>
+<h1 class="sr">Roshnai: free Urdu fonts for apps, newspapers, brands and video</h1>
 <div class="band b1">
   <header class="wrap top"><a class="brand" href="./" lang="ur">روشنائی</a>
-    <nav aria-label="Main"><a href="#apps">In apps</a><a href="#beside">Compare</a><a href="#fit">Fit check</a><a href="print.html">Print</a><a href="https://github.com/sherazahmad720/roshnai">GitHub</a><a class="get" href="https://github.com/sherazahmad720/roshnai/releases/latest/download/Roshnai.zip">Download</a></nav></header>
-  <div class="wrap say"><p>Three free Urdu fonts. Type in any of them and all three follow.</p></div>
+    <nav aria-label="Main"><a href="#why">Why Roshnai</a><a href="#which">Which font</a><a href="#video">Video</a><a href="compare.html">Compare</a><a href="https://github.com/sherazahmad720/roshnai">GitHub</a><a class="get" href="https://github.com/sherazahmad720/roshnai/releases/latest/download/Roshnai.zip">Download</a></nav></header>
+  <div class="wrap say"><p>Free Urdu fonts for the places you really use Urdu: apps, newspapers, brands and thumbnails. Type here; all four follow.</p></div>
   <div class="wrap stage"><textarea lang="ur" rows="1" spellcheck="false" aria-label="Type Urdu, shown in Roshnai" data-min="400" data-max="700">دل سے نکلی بات</textarea>
     <div class="tag"><h2>Roshnai</h2><p>Real Nastaliq for apps and everyday reading</p><label>Weight <input type="range" min="400" max="700" value="400"></label></div></div>
 </div>
@@ -30,6 +30,60 @@
     <div class="tag"><h2>Kitabat</h2><p>Narrow, inky and rough, like a newspaper printed from stone</p><label>Weight <input type="range" min="400" max="700" step="300" value="700"></label></div></div></div>
 <div class="band b3"><div class="wrap stage"><textarea lang="ur" rows="1" spellcheck="false" aria-label="Type Urdu, shown in Roshnai Jadeed">دل سے نکلی بات</textarea>
     <div class="tag"><h2>Jadeed</h2><p>Soft corners and diamond nuqtas, for headings and brands</p><label>Weight <input type="range" min="100" max="900" value="700"></label></div></div></div>
+
+<div class="band b4"><div class="wrap stage"><textarea lang="ur" rows="1" spellcheck="false" aria-label="Type Urdu, shown in Roshnai Surkhi">دل سے نکلی بات</textarea>
+    <div class="tag"><h2>Surkhi</h2><p>Tall, tight and loud, for thumbnails and video. It stretches without breaking.</p><label>Weight <input type="range" min="400" max="900" value="900"></label><label>Stretch <input type="range" id="kshd" min="0" max="100" value="0"></label></div></div></div>
+
+<section class="wrap" id="why">
+  <h2>Why use Roshnai?</h2>
+  <p>Most Urdu fonts were made for books or adapted from Arabic, and their problems show up the moment you use them on a screen. Each example below is live text in your browser, not a picture.</p>
+  <div class="why">
+    <div><h3>English and Urdu look like one font</h3><p>Same height, same weight, one baseline. No mismatched letters in the middle of a sentence.</p>
+      <div class="vs" lang="ur"><figure><span style="font:20px 'Noto Nastaliq Urdu'">آپ کا OTP کوڈ 4829 ہے</span><figcaption>Noto Nastaliq Urdu</figcaption></figure><figure class="ours"><span style="font:23.6px 'Roshnai'">آپ کا OTP کوڈ 4829 ہے</span><figcaption>Roshnai</figcaption></figure></div></div>
+    <div><h3>Small labels keep their edges</h3><p>The same 12px text in the same 24px badge, shown here enlarged. Of 24 common labels, Noto cuts off 11 here and Roshnai 2.</p>
+      <div class="vs" lang="ur"><figure><span class="chips" style="font-family:'Noto Nastaliq Urdu'"><i>مدد چاہیے؟</i><i>رقم بھیجیں</i></span><figcaption>Noto Nastaliq Urdu</figcaption></figure><figure class="ours"><span class="chips" style="font-family:'Roshnai'"><i>مدد چاہیے؟</i><i>رقم بھیجیں</i></span><figcaption>Roshnai</figcaption></figure></div></div>
+    <div><h3>Amounts line up</h3><p>Every Urdu digit has the same width, so prices sit in clean columns and do not jump as they change.</p>
+      <div class="vs" lang="ur"><figure><span class="sums" style="font-family:'Noto Nastaliq Urdu'">۱۰٬۰۰۰<br>۸۸٬۸۸۸<br>۴۶٬۷۵۳</span><figcaption>Noto Nastaliq Urdu</figcaption></figure><figure class="ours"><span class="sums" style="font-family:'Roshnai'">۱۰٬۰۰۰<br>۸۸٬۸۸۸<br>۴۶٬۷۵۳</span><figcaption>Roshnai</figcaption></figure></div></div>
+    <div><h3>Words stretch without breaking</h3><p>Letter spacing does not work for Urdu: browsers ignore it, and other apps pull the joined letters apart. Surkhi has a real kashida control, so the joins themselves grow.</p>
+      <div class="vs" lang="ur"><figure><span style="font:900 40px 'Roshnai Surkhi';letter-spacing:.24em">کمال سستا</span><figcaption>Letter spacing</figcaption></figure><figure class="ours"><span style="font:900 40px 'Roshnai Surkhi';font-variation-settings:'KSHD' 60">کمال سستا</span><figcaption>Surkhi, stretch 60</figcaption></figure></div></div>
+  </div>
+  <p class="more">Also: text typed on an Arabic keyboard still comes out in Urdu shapes, the fonts were run in native iPhone and Android test apps (on simulators so far), and everything is free, for commercial work too.</p>
+</section>
+
+<section class="which" id="which"><div class="wrap">
+  <h2>Which one is for you?</h2>
+  <div class="scroll"><table><thead><tr><th>You are making</th><th>Use</th><th>Because</th></tr></thead><tbody>
+    <tr><td>An app, a website, anything people read</td><td><b style="font-family:'Roshnai'" lang="ur">روشنائی</b> Roshnai</td><td>Real Nastaliq, clear at 14 to 18px, with matching English</td></tr>
+    <tr><td>A thumbnail, reel, video title or ad</td><td><b style="font:900 30px/1.4 'Roshnai Surkhi'" lang="ur">سرخی</b> Surkhi</td><td>Fills a small picture, stays readable when tiny, and animates</td></tr>
+    <tr><td>A logo, brand, heading or dashboard</td><td><b style="font:700 27px/1.4 'Roshnai Jadeed'" lang="ur">جدید</b> Jadeed</td><td>Soft and modern, nine weights, still clearly Urdu</td></tr>
+    <tr><td>News, heritage, a book cover, an invitation</td><td><b style="font:700 30px/1.6 'Roshnai Kitabat'" lang="ur">کتابت</b> Kitabat</td><td>The warmth of ink and old newspaper print</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section class="wrap" id="video">
+  <h2>For thumbnails and animated video</h2>
+  <p>Surkhi has three controls you can animate: weight, stretch and slant. This clip was rendered frame by frame from a web page, the way Remotion and HyperFrames make video.</p>
+  <div class="media"><video src="img/surkhi.mp4" width="1280" height="720" muted loop playsinline controls preload="metadata" aria-label="The word Kamaal stretches and snaps back while staying joined"></video>
+    <div class="thumbs" lang="ur"><div class="th t1"><b>یہ راز کوئی<br>نہیں بتاتا!</b></div><div class="th t2"><b>صرف <em>۵</em> منٹ<br>میں سیکھیں</b></div></div></div>
+  <div class="use">
+    <div><h3>Making video with Claude? Paste this</h3><pre id="prompt"><code>Use the font "Roshnai Surkhi" for all Urdu titles. Load it from
+https://cdn.jsdelivr.net/gh/sherazahmad720/roshnai@v0.5.0/fonts/web/roshnai.css
+Set dir="rtl" and lang="ur". Never use letter-spacing on Urdu.
+Animate font-variation-settings instead:
+"wght" 400 to 900, "KSHD" 0 to 100 (stretches the word),
+"slnt" 0 to -12. Wait for document.fonts.ready before rendering.
+Use "Roshnai" for Urdu body text and subtitles.</code></pre><button class="btn quiet" id="copy">Copy prompt</button></div>
+    <div><h3>In CSS, Remotion or any web-based editor</h3><pre><code>.title {
+  font-family: "Roshnai Surkhi";
+  font-variation-settings: "wght" 900, "KSHD" 0;
+  animation: stretch .8s ease-out both;
+}
+@keyframes stretch {
+  60% { font-variation-settings: "wght" 900, "KSHD" 100; }
+}</code></pre></div>
+  </div>
+  <p class="more">Using Canva, CapCut, Photoshop or Premiere? Install <code>RoshnaiSurkhi-Black.ttf</code>, <code>-Stretch</code> or <code>-Slant</code> from the download; no sliders needed.</p>
+</section>
 
 <section class="wrap" id="apps">
   <h2>In real apps</h2>
@@ -68,7 +122,7 @@
   <h2>Use it</h2>
   <p>Free for any project, personal or commercial, under the SIL Open Font License. You can bundle it in apps and modify it; you cannot sell the font files on their own.</p>
   <div class="use">
-    <div><h3>Web</h3><pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sherazahmad720/roshnai@v0.4.0/fonts/web/roshnai.css"&gt;
+    <div><h3>Web</h3><pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sherazahmad720/roshnai@v0.5.0/fonts/web/roshnai.css"&gt;
 
 [lang="ur"] { font-family: "Roshnai"; }</code></pre></div>
     <div><h3>Flutter</h3><pre><code>fonts:
@@ -96,20 +150,26 @@
 <script src="measure.js"></script>
 <script>
 const $ = id => document.getElementById(id);
-const faces = ["Roshnai", "Roshnai Kitabat", "Roshnai Jadeed"], areas = [...document.querySelectorAll(".stage textarea")], bars = [...document.querySelectorAll(".stage input[type=range]")];
+const faces = ["Roshnai", "Roshnai Kitabat", "Roshnai Jadeed", "Roshnai Surkhi"], areas = [...document.querySelectorAll(".stage textarea")], bars = [...document.querySelectorAll(".stage input[type=range]:not(#kshd)")];
 function draw() {
   const wide = areas[0].clientWidth, text = areas[0].value.trim() || " ";
   areas.forEach((a, i) => {
     ctx.font = `${bars[i].value} 100px "${faces[i]}"`;
     const longest = Math.max(...text.split("\n").map(l => ctx.measureText(l).width), 1);
-    const size = Math.max(30, Math.min(innerWidth < 800 ? 90 : 190, wide * 96 / longest));   // as large as the line allows
+    const grow = i === 3 ? 1 + $("kshd").value / 230 : 1;
+    const size = Math.max(30, Math.min(innerWidth < 800 ? 90 : 190, wide * 96 / longest / grow));   // as large as the line allows
     a.style.font = `${bars[i].value} ${size}px "${faces[i]}"`; a.style.lineHeight = "normal";
+    if (i === 3) a.style.fontVariationSettings = `"KSHD" ${$("kshd").value}`;
     a.style.height = "0"; a.style.height = a.scrollHeight + "px";
   });
 }
 areas.forEach(a => a.addEventListener("input", () => { areas.forEach(b => { if (b !== a) b.value = a.value; }); draw(); }));
-bars.forEach(b => b.addEventListener("input", draw)); addEventListener("resize", draw);
-Promise.all([ready("Roshnai"), ready("Roshnai Kitabat", 700), ready("Roshnai Jadeed", 700)]).then(draw);
+bars.forEach(b => b.addEventListener("input", draw)); $("kshd").addEventListener("input", draw);
+$("copy").addEventListener("click", () => navigator.clipboard.writeText($("prompt").textContent).then(() => { $("copy").textContent = "Copied"; setTimeout(() => $("copy").textContent = "Copy prompt", 1600); }));
+const clip = document.querySelector("video");
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) new IntersectionObserver(e => e[0].isIntersecting ? clip.play().catch(() => {}) : clip.pause(), { threshold: .4 }).observe(clip);
+ addEventListener("resize", draw);
+Promise.all([ready("Roshnai"), ready("Roshnai Kitabat", 700), ready("Roshnai Jadeed", 700), ready("Roshnai Surkhi", 900)]).then(draw);
 Promise.all([...faces, "Noto Nastaliq Urdu", "Gulzar", "Alexandria"].map(f => ready(f))).then(() => {
   const base = letterSize("Roshnai");
   document.querySelectorAll(".pair .w").forEach(e => { e.style.fontFamily = `"${e.dataset.f}"`; e.style.setProperty("--k", (base / letterSize(e.dataset.f)).toFixed(3)); });

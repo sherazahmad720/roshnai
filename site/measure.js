@@ -2,6 +2,7 @@
 const RIVALS = {
   "Roshnai": ["Noto Nastaliq Urdu", "Gulzar", "Vazirmatn"],
   "Roshnai Kitabat": ["Gulzar", "Noto Nastaliq Urdu", "Roshnai"],
+  "Roshnai Surkhi": ["Lalezar", "Cairo", "Roshnai Jadeed"],
   "Roshnai Jadeed": ["Alexandria", "Vazirmatn", "Cairo"],
 };
 const FONTS = [...new Set(Object.entries(RIVALS).flat(2))];
