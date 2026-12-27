@@ -5,7 +5,9 @@ Two small native apps that show each font in a realistic screen, and measure whe
 
 | Where | Labels cut off, all six cuts |
 |---|---|
+| iOS 26.3 Simulator, iPhone 16e (smallest) | 0 of 24 |
 | iOS 26.3 Simulator, iPhone 17 | 0 of 24 |
+| iOS 26.3 Simulator, iPhone 17 Pro Max (largest) | 0 of 24 |
 | Android 16 emulator, Pixel 8 | 0 of 24 |
 
 Results from real phones are very welcome.

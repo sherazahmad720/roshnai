@@ -70,7 +70,7 @@ Nastaliq Urdu), or when you need the shortest lines (a Naskh such as Vazirmatn, 
 
 Version 0.4, early. Every build passes about 30,000 automatic checks for joining, dot placement, clipping
 and outlines, in HarfBuzz. Native apps
-in the iOS Simulator and an Android 16 emulator cut off none of 24 button labels in any style. It has **not**
+on three iPhone sizes in the iOS Simulator and on an Android 16 emulator cut off none of 24 button labels in any style. It has **not**
 yet been tested on physical phones or reviewed by a type designer. Text copied out of PDFs set in the Nastaliq styles
 can come out scrambled. [Please tell us](https://github.com/sherazahmad720/roshnai/issues) what you find.
 
